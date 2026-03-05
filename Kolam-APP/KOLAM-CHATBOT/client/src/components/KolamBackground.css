@@ -1,0 +1,218 @@
+.kolam-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kolam-svg {
+  position: absolute;
+  filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+}
+
+/* Kolam Pattern 1 - Top Left */
+.kolam-1 {
+  width: 250px;
+  height: 250px;
+  top: 5%;
+  left: 8%;
+  animation: rotateKolam1 25s linear infinite, pulseGlow 4s ease-in-out infinite;
+}
+
+/* Kolam Pattern 2 - Top Right */
+.kolam-2 {
+  width: 200px;
+  height: 200px;
+  top: 10%;
+  right: 12%;
+  animation: rotateKolam2 20s linear infinite reverse, pulseGlow 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Kolam Pattern 3 - Bottom Left */
+.kolam-3 {
+  width: 280px;
+  height: 280px;
+  bottom: 8%;
+  left: 5%;
+  animation: rotateKolam3 30s linear infinite, pulseGlow 3.5s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Kolam Pattern 4 - Bottom Right */
+.kolam-4 {
+  width: 220px;
+  height: 220px;
+  bottom: 12%;
+  right: 8%;
+  animation: rotateKolam4 22s linear infinite reverse, pulseGlow 4.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+/* Floating Dots */
+.floating-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 165, 0, 0.6);
+  animation: floatDot 20s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+/* Animations */
+@keyframes rotateKolam1 {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.15);
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes rotateKolam2 {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+    opacity: 0.85;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes rotateKolam3 {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.65;
+  }
+}
+
+@keyframes rotateKolam4 {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.18);
+    opacity: 0.88;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 40px rgba(255, 165, 0, 0.6));
+  }
+}
+
+@keyframes floatDot {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translate(50px, -50px) scale(1.5);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(0, -100px) scale(1);
+    opacity: 0.6;
+  }
+  75% {
+    transform: translate(-50px, -50px) scale(1.5);
+    opacity: 0.9;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .kolam-1, .kolam-2, .kolam-3, .kolam-4 {
+    width: 150px !important;
+    height: 150px !important;
+  }
+  
+  .kolam-1 {
+    top: 8%;
+    left: 5%;
+  }
+  
+  .kolam-2 {
+    top: 8%;
+    right: 5%;
+  }
+  
+  .kolam-3 {
+    bottom: 5%;
+    left: 5%;
+  }
+  
+  .kolam-4 {
+    bottom: 5%;
+    right: 5%;
+  }
+  
+  .floating-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Additional center pattern */
+@media (min-width: 1200px) {
+  .kolam-background::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: 400px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, 
+      rgba(255, 215, 0, 0.05) 0%, 
+      rgba(255, 165, 0, 0.03) 50%, 
+      transparent 70%);
+    border-radius: 50%;
+    animation: pulseCenter 8s ease-in-out infinite;
+  }
+}
+
+@keyframes pulseCenter {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.6;
+  }
+}

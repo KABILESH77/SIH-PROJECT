@@ -1,0 +1,29 @@
+MODEL METRICS SUMMARY
+============================================================
+
+Model: saved_model/saved_model/model.keras
+Classes: 6
+Class names: Aipan_Uttarakhand, Alpana_West_Bengal, Aripan_Bihar, Jhoti_Chita_Orissa, Kolam_Tamil_Nadu, Muggu_Andhra_Pradesh
+
+Total parameters: 4,214,313
+Trainable parameters: 1,660,902
+Non-trainable parameters: 2,553,411.0
+
+Input shape: (None, 224, 224, 3)
+Output shape: (None, 6)
+
+Training Summary
+==================================================
+
+Backbone: EfficientNetB0
+Image size: (224, 224)
+Classes: 6
+Class names: Aipan_Uttarakhand, Alpana_West_Bengal, Aripan_Bihar, Jhoti_Chita_Orissa, Kolam_Tamil_Nadu, Muggu_Andhra_Pradesh
+Training epochs: 30
+Fine-tuning epochs: 10
+Batch size: 16
+Learning rate: 0.0001
+Unfreeze last N: 30
+
+Test Accuracy: 0.9815 (98.15%)
+Test Loss: 0.0729

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aipan Art Generator - Interactive Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline class="background-video">
+        <source src="{{ url_for('static', filename='bg/Math_to_Rangoli_Transformation_Video.mp4') }}" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+    
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎨 Aipan Art Generator</h1>
+                <p>Traditional Folk Art from Kumaon, Uttarakhand - Generated Mathematically</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Left Sidebar - Controls -->
+            <aside class="left-sidebar">
+                <div class="sidebar-content">
+                    <h2>🎛️ Customization Controls</h2>
+                    
+                    <!-- Preset Selection -->
+                    <div class="control-section">
+                        <h3>Quick Presets</h3>
+                        <select id="preset-select" class="control-input">
+                            <option value="">-- Select Preset --</option>
+                        </select>
+                    </div>
+
+                    <!-- Pattern Type -->
+                    <div class="control-section">
+                        <h3>Pattern Type</h3>
+                        <select id="pattern-type" class="control-input">
+                            <option value="mandala">Mandala (Circular)</option>
+                            <option value="square">Square Border</option>
+                            <option value="circular">Circular Plate</option>
+                        </select>
+                    </div>
+
+                    <!-- Background Color -->
+                    <div class="control-section">
+                        <h3>Background Color</h3>
+                        <select id="bg-color" class="control-input">
+                            <option value="#8B0000">Dark Red (Traditional)</option>
+                            <option value="#6B0F1A">Deep Red</option>
+                            <option value="#A0522D">Sienna</option>
+                            <option value="#800020">Burgundy</option>
+                        </select>
+                    </div>
+
+                    <!-- Mandala Controls -->
+                    <div id="mandala-controls" class="pattern-controls">
+                        <div class="control-section">
+                            <h3>Outer Border</h3>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="outer-border" checked>
+                                Enable Outer Border
+                            </label>
+                            <label>Radius: <span id="outer-radius-val">0.95</span></label>
+                            <input type="range" id="outer-radius" min="0.7" max="0.98" step="0.01" value="0.95" class="slider">
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="outer-dots" checked>
+                                Dot Ring
+                            </label>
+                            <label>Dot Count: <span id="outer-dot-count-val">40</span></label>
+                            <input type="range" id="outer-dot-count" min="12" max="60" step="4" value="40" class="slider">
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Zigzag Border</h3>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="zigzag-border" checked>
+                                Enable Zigzag
+                            </label>
+                            <label>Inner Radius: <span id="zigzag-inner-val">0.82</span></label>
+                            <input type="range" id="zigzag-inner" min="0.6" max="0.9" step="0.01" value="0.82" class="slider">
+                            
+                            <label>Outer Radius: <span id="zigzag-outer-val">0.88</span></label>
+                            <input type="range" id="zigzag-outer" min="0.65" max="0.95" step="0.01" value="0.88" class="slider">
+                            
+                            <label>Zigzag Count: <span id="zigzag-count-val">24</span></label>
+                            <input type="range" id="zigzag-count" min="8" max="48" step="4" value="24" class="slider">
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Lotus Petals</h3>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="lotus-petals" checked>
+                                Enable Lotus Petals
+                            </label>
+                            <label>Symmetry (Petals): <span id="petal-symmetry-val">12</span></label>
+                            <input type="range" id="petal-symmetry" min="4" max="24" step="1" value="12" class="slider">
+                            
+                            <label>Inner Radius: <span id="petal-inner-val">0.35</span></label>
+                            <input type="range" id="petal-inner" min="0.2" max="0.5" step="0.01" value="0.35" class="slider">
+                            
+                            <label>Outer Radius: <span id="petal-outer-val">0.55</span></label>
+                            <input type="range" id="petal-outer" min="0.3" max="0.7" step="0.01" value="0.55" class="slider">
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Spirals</h3>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="spirals">
+                                Enable Spirals
+                            </label>
+                            <label>Spiral Radius: <span id="spiral-radius-val">0.72</span></label>
+                            <input type="range" id="spiral-radius" min="0.5" max="0.85" step="0.01" value="0.72" class="slider">
+                            
+                            <label>Spiral Count: <span id="spiral-count-val">16</span></label>
+                            <input type="range" id="spiral-count" min="8" max="24" step="2" value="16" class="slider">
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Decorative Elements</h3>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="flower-ring">
+                                Flower Ring
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="paisley-ring">
+                                Paisley Motifs
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="diyas">
+                                Diyas (Oil Lamps)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="bells">
+                                Temple Bells
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chain-pattern">
+                                Chain Pattern
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rice-grains">
+                                Rice Grains
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="wave-border">
+                                Wave Border
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="star-pattern">
+                                Star Pattern
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="double-lotus">
+                                Double Lotus
+                            </label>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Central Symbol</h3>
+                            <select id="central-symbol" class="control-input">
+                                <option value="hexagram">Hexagram (Star)</option>
+                                <option value="om">Om (ॐ)</option>
+                                <option value="swastik">Swastik</option>
+                                <option value="kalash">Kalash (Sacred Pot)</option>
+                            </select>
+                            
+                            <label>Symbol Size: <span id="symbol-size-val">0.22</span></label>
+                            <input type="range" id="symbol-size" min="0.1" max="0.35" step="0.01" value="0.22" class="slider">
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="footprints" checked>
+                                Add Footprints
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Square Controls -->
+                    <div id="square-controls" class="pattern-controls" style="display: none;">
+                        <div class="control-section">
+                            <h3>Square Border</h3>
+                            <label>Size: <span id="square-size-val">0.95</span></label>
+                            <input type="range" id="square-size" min="0.7" max="0.98" step="0.01" value="0.95" class="slider">
+                            
+                            <label>Border Width: <span id="border-width-val">0.08</span></label>
+                            <input type="range" id="border-width" min="0.04" max="0.15" step="0.01" value="0.08" class="slider">
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="floral-border" checked>
+                                Floral Border
+                            </label>
+                            
+                            <label>Flower Count: <span id="flower-count-val">10</span></label>
+                            <input type="range" id="flower-count" min="6" max="16" step="2" value="10" class="slider">
+                        </div>
+                    </div>
+
+                    <!-- Circular Controls -->
+                    <div id="circular-controls" class="pattern-controls" style="display: none;">
+                        <div class="control-section">
+                            <h3>Scalloped Edge</h3>
+                            <label>Radius: <span id="scallop-radius-val">0.95</span></label>
+                            <input type="range" id="scallop-radius" min="0.7" max="0.98" step="0.01" value="0.95" class="slider">
+                            
+                            <label>Scallop Count: <span id="scallop-count-val">32</span></label>
+                            <input type="range" id="scallop-count" min="12" max="48" step="4" value="32" class="slider">
+                            
+                            <label>Scallop Depth: <span id="scallop-depth-val">0.025</span></label>
+                            <input type="range" id="scallop-depth" min="0.01" max="0.05" step="0.005" value="0.025" class="slider">
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="hatching" checked>
+                                Hatching Pattern
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Animation Controls -->
+                    <div class="control-section">
+                        <h3>Animation</h3>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="step-by-step">
+                            Manual Step-by-Step Mode
+                        </label>
+                        <p class="control-hint" id="mode-hint">Auto-animation: plays all steps automatically</p>
+                        
+                        <!-- Speed slider for auto-animation mode -->
+                        <div id="speed-controls">
+                            <label>Animation Speed: <span id="animation-speed-val">300</span>ms</label>
+                            <input type="range" id="animation-speed" min="50" max="1500" step="50" value="300" class="slider">
+                        </div>
+                        
+                        <!-- Step navigation for manual mode -->
+                        <div id="step-controls" style="display: none;">
+                            <div class="step-buttons">
+                                <button id="prev-step-btn" class="btn-step" disabled>⬅️ Prev</button>
+                                <button id="next-step-btn" class="btn-step">Next ➡️</button>
+                            </div>
+                        </div>
+                        
+                        <div class="step-info">
+                            <span>Step: </span><span id="current-step">0</span> / <span id="total-steps">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <div class="control-section">
+                        <button id="generate-btn" class="btn-primary">✨ Generate Aipan Art</button>
+                        <button id="play-animation-btn" class="btn-secondary" style="display: none;">▶️ Play Animation</button>
+                        <button id="pause-animation-btn" class="btn-secondary" style="display: none;">⏸️ Pause</button>
+                        <button id="download-btn" class="btn-secondary">💾 Download PNG</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center - Canvas -->
+            <main class="canvas-area">
+                <div class="canvas-container">
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Generating your Aipan art...</p>
+                    </div>
+                    <img id="aipan-canvas" src="" alt="Aipan Art will appear here" style="display: none;">
+                    <div id="placeholder" class="placeholder">
+                        <h2>🪷 Welcome to Aipan Art Generator</h2>
+                        <p>Select a preset or customize the controls on the left to generate your unique Aipan art</p>
+                        <p class="hint">Click "Generate Aipan Art" to begin</p>
+                    </div>
+                </div>
+                
+                <!-- Element Statistics -->
+                <div id="stats" class="stats-panel" style="display: none;">
+                    <h3>📊 Pattern Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">⭕ Circles:</span>
+                            <span id="stat-circles" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">⚫ Dots:</span>
+                            <span id="stat-dots" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🌸 Petals:</span>
+                            <span id="stat-petals" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🕉️ Symbols:</span>
+                            <span id="stat-symbols" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🌀 Spirals:</span>
+                            <span id="stat-spirals" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">📐 Borders:</span>
+                            <span id="stat-borders" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar - Mathematical Details -->
+            <aside class="right-sidebar">
+                <div class="sidebar-content">
+                    <h2>📐 Mathematical Generation</h2>
+                    <p class="sidebar-intro">Track how each element is generated using mathematical formulas</p>
+                    
+                    <div id="math-operations" class="math-table-container">
+                        <div class="empty-state">
+                            <p>🧮 Mathematical operations will appear here after generation</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

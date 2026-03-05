@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Aripan Kolam — Minimal Client</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 18px; }
+      label { display:block; margin-top:10px; }
+      .row { display:flex; gap:12px; align-items:center; }
+      #canvas { border:1px solid #ddd; width:640px; height:640px; display:block; margin-top:12px; }
+    </style>
+  </head>
+  <body>
+    <h2>Aripan Kolam — Minimal Client</h2>
+    <p>Adjust a few parameters and press <strong>Generate</strong>. Result is shown as SVG (client-side rendering).</p>
+
+    <div class="row">
+      <div style="min-width:260px;">
+        <label>Grid <input id="grid" type="number" value="9" min="3"/></label>
+        <label>Mode <select id="mode">
+          <option value="kolam" selected>Kolam (rule-based)</option>
+          <option value="contours">Math contours</option>
+        </select></label>
+        <label>Preset <select id="preset">
+          <option value="">(none)</option>
+          <option value="aripan_classic">Aripan Classic</option>
+          <option value="mithila_flower" selected>Mithila Flower</option>
+          <option value="bihar_weave">Bihar Weave</option>
+          <option value="grid_loops">Grid Loops</option>
+        </select></label>
+        <label>Spacing <input id="spacing" type="number" value="46"/></label>
+        <label>Symmetry <input id="sym" type="number" value="6" min="1"/></label>
+        <label>Eigen weight <input id="eigen_w" type="number" value="0.7" step="0.1"/></label>
+        <label>Eigen index <input id="eigen_idx" type="number" value="2" min="0"/></label>
+        <label>Harmonic weight <input id="harm_w" type="number" value="0.4" step="0.1"/></label>
+        <label>Resample <input id="resample" type="number" value="320"/></label>
+        <button id="gen">Generate</button>
+      </div>
+      <div>
+        <div id="canvas"></div>
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('canvas')
+      const gen = document.getElementById('gen')
+
+      function paramsFromUI(){
+        return {
+          mode: document.getElementById('mode').value,
+          grid: document.getElementById('grid').value,
+          preset: document.getElementById('preset').value,
+          spacing: document.getElementById('spacing').value,
+          sym: document.getElementById('sym').value,
+          eigen_w: document.getElementById('eigen_w').value,
+          eigen_idx: document.getElementById('eigen_idx').value,
+          harm_w: document.getElementById('harm_w').value,
+          resample: document.getElementById('resample').value,
+        }
+      }
+
+      function showSVG(polylines, canvasSize=640){
+        // create a scalable svg representation
+        const box = canvasSize
+        const scale = 1.0
+        const svgNS = 'http://www.w3.org/2000/svg'
+        const svg = document.createElementNS(svgNS, 'svg')
+        svg.setAttribute('width', box); svg.setAttribute('height', box); svg.setAttribute('viewBox', '0 0 '+box+' '+box)
+        svg.style.background = '#fff'
+        svg.innerHTML = ''
+
+        // find bounds to center
+        let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9
+        for(const p of polylines){
+          for(const pt of p){ minx = Math.min(minx, pt[0]); miny = Math.min(miny, pt[1]); maxx = Math.max(maxx, pt[0]); maxy = Math.max(maxy, pt[1]); }
+        }
+        const w = maxx - minx || 1
+        const h = maxy - miny || 1
+        const sx = (box-20) / w
+        const sy = (box-20) / h
+        const s = Math.min(sx, sy)
+        const tx = (box - w*s)/2 - minx*s
+        const ty = (box - h*s)/2 - miny*s
+
+        for(const p of polylines){
+          const path = document.createElementNS(svgNS,'path')
+          let d = ''
+          for(let i=0;i<p.length;i++){
+            const x = p[i][0]*s + tx
+            const y = p[i][1]*s + ty
+            if(i==0) d += `M ${x} ${y} `; else d += `L ${x} ${y} `
+          }
+          path.setAttribute('d', d)
+          path.setAttribute('fill','none')
+          path.setAttribute('stroke', '#111')
+          path.setAttribute('stroke-width', 1.2)
+          svg.appendChild(path)
+        }
+
+        canvas.innerHTML = ''
+        canvas.appendChild(svg)
+      }
+
+      async function request(){
+        const p = paramsFromUI()
+        const qs = new URLSearchParams(p)
+        const url = '/contours_math_json?' + qs.toString()
+        const r = await fetch(url)
+        const j = await r.json()
+        showSVG(j.polylines)
+      }
+
+      gen.addEventListener('click', request)
+      // auto generate once
+      request()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kolamist</string>
+    <string name="title_activity_main">Kolamist</string>
+    <string name="package_name">com.kolamist.app</string>
+    <string name="custom_url_scheme">com.kolamist.app</string>
+</resources>

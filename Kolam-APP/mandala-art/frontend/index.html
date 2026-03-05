@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kolam Apps — Launcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --aipan-red: #8B0000;
+      --aipan-deep-red: #6B0F1A;
+      --secondary-color: #DAA520;
+      --bg-dark: #1a1a1a;
+      --bg-light: #2d2d2d;
+      --text-light: #ffffff;
+      --text-muted: #b0b0b0;
+      --border-color: #3d3d3d;
+    }
+    
+    * { box-sizing: border-box; }
+    body { 
+      margin: 0; 
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+    
+    header { 
+      display: flex; 
+      gap: 20px; 
+      align-items: center; 
+      padding: 15px 25px; 
+      background: linear-gradient(135deg, var(--aipan-deep-red), var(--aipan-red));
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    header h1 { 
+      font-size: 1.3rem; 
+      margin: 0 20px 0 0;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    header h1::before {
+      content: '🎨';
+    }
+    
+    .launcher-buttons { 
+      display: flex; 
+      gap: 10px;
+    }
+    
+    .launcher-buttons button { 
+      padding: 10px 20px; 
+      border-radius: 8px; 
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: all 0.3s ease;
+    }
+    
+    .launcher-buttons button:hover {
+      border-color: var(--secondary-color);
+      background: rgba(218, 165, 32, 0.1);
+    }
+    
+    .launcher-buttons .active { 
+      background: linear-gradient(135deg, var(--secondary-color), #B8860B);
+      color: var(--bg-dark);
+      border-color: var(--secondary-color);
+      font-weight: 600;
+    }
+    
+    .note { 
+      margin-left: 20px; 
+      color: var(--text-muted); 
+      font-size: 0.85rem;
+    }
+    
+    #appFrame { 
+      width: 100%; 
+      height: calc(100vh - 70px); 
+      border: none; 
+      display: block;
+      background: var(--bg-dark);
+    }
+
+    .server-info {
+      position: fixed; 
+      right: 15px; 
+      bottom: 15px; 
+      background: var(--bg-light);
+      color: var(--text-light); 
+      padding: 15px 20px; 
+      border-radius: 10px; 
+      font-size: 0.85rem;
+      border: 1px solid var(--border-color);
+      max-width: 350px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .server-info strong {
+      color: var(--secondary-color);
+    }
+    
+    .server-info pre {
+      margin: 10px 0 0 0; 
+      font-size: 0.75rem; 
+      background: var(--bg-dark); 
+      border: none; 
+      color: var(--text-muted);
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kolam Apps</h1>
+    <div class="launcher-buttons">
+      <button id="btnMandala" class="active">Flower Mandala</button>
+      <button id="btnChowk">Chowkpurana</button>
+    </div>
+    <div class="note" id="note">Chowkpurana requires running its Flask server for full functionality. See instructions below.</div>
+  </header>
+
+  <iframe id="appFrame" src="mandala.html"></iframe>
+
+  <div class="server-info">
+    <strong>Chowk server:</strong>
+    <div style="margin-top: 8px; color: var(--text-muted);">To run chowk app: open terminal, cd to <code style="background: var(--bg-dark); padding: 2px 6px; border-radius: 4px;">"chowkpurana kolam"</code> and run:</div>
+    <pre>python -m venv venv; venv\Scripts\Activate; pip install -r requirements.txt; python app.py</pre>
+  </div>
+
+  <script>
+    const btnMandala = document.getElementById('btnMandala');
+    const btnChowk = document.getElementById('btnChowk');
+    const frame = document.getElementById('appFrame');
+    const note = document.getElementById('note');
+
+    function setActive(btn){ document.querySelectorAll('.launcher-buttons button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+
+    btnMandala.addEventListener('click', ()=>{
+      setActive(btnMandala);
+      frame.src = 'mandala.html';
+      note.textContent = 'Chowkpurana requires running its Flask server for full functionality.';
+    });
+
+    btnChowk.addEventListener('click', ()=>{
+      setActive(btnChowk);
+      const served = 'http://localhost:5000/';
+      frame.src = served;
+      note.textContent = 'Chowkpurana is served from Flask at http://localhost:5000. Make sure the Flask server is running!';
+    });
+  </script>
+</body>
+</html>

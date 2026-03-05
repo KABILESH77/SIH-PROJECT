@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aripan Kolam Animator - Bihar/Mithila Sacred Geometry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        .controls {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .control-group {
+            margin-bottom: 25px;
+        }
+        
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1e293b;
+            font-size: 0.95rem;
+        }
+        
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            border: none;
+        }
+        
+        .value-display {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+        
+        .btn-full {
+            grid-column: 1 / -1;
+        }
+        
+        .canvas-container {
+            background: #fef6e4;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 600px;
+            border: 3px solid #e2e8f0;
+        }
+        
+        #kolamCanvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 5px;
+        }
+        
+        .loading {
+            color: #667eea;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .phase-indicator {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .phase-name {
+            font-weight: 700;
+            color: #667eea;
+            text-transform: capitalize;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🕉️ Aripan Kolam Animator</h1>
+            <p>Explore the Sacred Geometry of Bihar & Mithila Traditions</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="controls">
+                <div class="control-group">
+                    <label>
+                        Number of Petals 
+                        <span class="value-display" id="petalValue">8</span>
+                    </label>
+                    <input type="range" id="nPetals" min="4" max="16" value="8" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <label>Style</label>
+                    <select id="styleSelect">
+                        <option value="classic">Classic</option>
+                        <option value="lotus" selected>Lotus</option>
+                        <option value="star">Star</option>
+                        <option value="simple">Simple</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label>
+                        Drawing Speed 
+                        <span class="value-display" id="speedValue">25 ms</span>
+                    </label>
+                    <input type="range" id="animSpeed" min="10" max="100" value="25" step="5">
+                    <div style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">
+                        Faster ← → Slower (turtle pen speed)
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>
+                        Drawing Smoothness 
+                        <span class="value-display" id="stepsValue">300</span>
+                    </label>
+                    <input type="range" id="totalSteps" min="150" max="500" value="300" step="25">
+                    <div style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">
+                        More steps = smoother pen movement
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Presets</label>
+                    <select id="presetSelect">
+                        <option value="">-- Select Preset --</option>
+                        <option value="aripan_4">Four-Petal (Square)</option>
+                        <option value="aripan_6">Six-Petal (Hexagonal)</option>
+                        <option value="aripan_8">Eight-Petal Lotus</option>
+                        <option value="aripan_12">Twelve-Petal (Elaborate)</option>
+                        <option value="lotus_8">Classic Lotus</option>
+                        <option value="star_6">Star of David</option>
+                    </select>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn-primary" id="playBtn">▶ Play</button>
+                    <button class="btn-secondary" id="pauseBtn">⏸ Pause</button>
+                    <button class="btn-secondary" id="resetBtn">⏮ Reset</button>
+                    <button class="btn-secondary" id="completeBtn">⏭ Complete</button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="currentStep">0</div>
+                        <div class="stat-label">Current Step</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="progressPercent">0%</div>
+                        <div class="stat-label">Progress</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="fpsCounter">0</div>
+                        <div class="stat-label">FPS</div>
+                    </div>
+                </div>
+                
+                <div class="phase-indicator">
+                    <div>Current Phase:</div>
+                    <div class="phase-name" id="currentPhase">Ready</div>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <img id="kolamCanvas" src="" alt="Kolam Pattern" style="display: none;">
+                <div class="loading" id="loadingText">Click Play to start animation</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // State management
+        let currentStep = 0;
+        let totalSteps = 300;
+        let isPlaying = false;
+        let animationInterval = null;
+        let nPetals = 8;
+        let style = 'lotus';
+        let animSpeed = 25;
+        let lastFrameTime = Date.now();
+        let frameCount = 0;
+        let fpsInterval = null;
+        let pendingFrame = null;
+        
+        // Simplified phase tracking (turtle-style is continuous)
+        const phaseNames = [
+            { end: 0.20, name: 'Drawing Foundation Dots' },
+            { end: 0.30, name: 'Drawing Radial Guides' },
+            { end: 0.40, name: 'Drawing Center Circles' },
+            { end: 0.55, name: 'Drawing Star Polygon' },
+            { end: 0.65, name: 'Drawing Inner Star' },
+            { end: 0.85, name: 'Drawing Petals' },
+            { end: 0.95, name: 'Adding Decorations' },
+            { end: 1.00, name: 'Drawing Border' }
+        ];
+        
+        // Elements
+        const canvas = document.getElementById('kolamCanvas');
+        const loadingText = document.getElementById('loadingText');
+        const progressFill = document.getElementById('progressFill');
+        const currentStepEl = document.getElementById('currentStep');
+        const progressPercentEl = document.getElementById('progressPercent');
+        const fpsCounterEl = document.getElementById('fpsCounter');
+        const currentPhaseEl = document.getElementById('currentPhase');
+        
+        const nPetalsInput = document.getElementById('nPetals');
+        const petalValueEl = document.getElementById('petalValue');
+        const styleSelect = document.getElementById('styleSelect');
+        const animSpeedInput = document.getElementById('animSpeed');
+        const speedValueEl = document.getElementById('speedValue');
+        const totalStepsInput = document.getElementById('totalSteps');
+        const stepsValueEl = document.getElementById('stepsValue');
+        const presetSelect = document.getElementById('presetSelect');
+        
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const completeBtn = document.getElementById('completeBtn');
+        
+        // Update current phase display
+        function updatePhaseDisplay() {
+            const progress = currentStep / totalSteps;
+            for (let phase of phaseNames) {
+                if (progress <= phase.end) {
+                    currentPhaseEl.textContent = phase.name;
+                    return;
+                }
+            }
+            currentPhaseEl.textContent = 'Complete';
+        }
+        
+        // Fetch and display frame (turtle-style continuous drawing)
+        async function fetchFrame(step) {
+            // Prevent overlapping requests
+            if (pendingFrame) {
+                return;
+            }
+            
+            pendingFrame = fetch('http://localhost:5001/api/aripan/generate_frame', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    n_petals: nPetals,
+                    style: style,
+                    step: step,
+                    total_steps: totalSteps
+                })
+            });
+            
+            try {
+                const response = await pendingFrame;
+                const data = await response.json();
+                canvas.src = 'data:image/png;base64,' + data.image;
+                canvas.style.display = 'block';
+                loadingText.style.display = 'none';
+                
+                // Update stats
+                currentStep = step;
+                currentStepEl.textContent = step;
+                const percent = Math.round((step / totalSteps) * 100);
+                progressPercentEl.textContent = percent + '%';
+                progressFill.style.width = percent + '%';
+                
+                updatePhaseDisplay();
+                frameCount++;
+                
+            } catch (error) {
+                console.error('Error fetching frame:', error);
+                loadingText.textContent = 'Error: ' + error.message;
+            } finally {
+                pendingFrame = null;
+            }
+        }
+        
+        // Animation loop
+        function startAnimation() {
+            if (isPlaying) return;
+            isPlaying = true;
+            playBtn.textContent = '⏸ Playing...';
+            
+            animationInterval = setInterval(async () => {
+                if (currentStep >= totalSteps) {
+                    stopAnimation();
+                    currentPhaseEl.textContent = 'Complete';
+                    return;
+                }
+                
+                await fetchFrame(currentStep);
+                currentStep++;
+            }, animSpeed);
+            
+            // FPS counter
+            frameCount = 0;
+            fpsInterval = setInterval(() => {
+                fpsCounterEl.textContent = frameCount;
+                frameCount = 0;
+            }, 1000);
+        }
+        
+        function stopAnimation() {
+            isPlaying = false;
+            if (animationInterval) {
+                clearInterval(animationInterval);
+                animationInterval = null;
+            }
+            if (fpsInterval) {
+                clearInterval(fpsInterval);
+                fpsInterval = null;
+            }
+            playBtn.textContent = '▶ Play';
+        }
+        
+        function resetAnimation() {
+            stopAnimation();
+            currentStep = 0;
+            currentStepEl.textContent = '0';
+            progressPercentEl.textContent = '0%';
+            progressFill.style.width = '0%';
+            currentPhaseEl.textContent = 'Ready';
+            canvas.style.display = 'none';
+            loadingText.style.display = 'block';
+            loadingText.textContent = 'Click Play to start animation';
+        }
+        
+        async function completeAnimation() {
+            stopAnimation();
+            currentStep = totalSteps;
+            await fetchFrame(totalSteps);
+        }
+        
+        // Event listeners
+        playBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                startAnimation();
+            }
+        });
+        
+        pauseBtn.addEventListener('click', stopAnimation);
+        resetBtn.addEventListener('click', resetAnimation);
+        completeBtn.addEventListener('click', completeAnimation);
+        
+        nPetalsInput.addEventListener('input', (e) => {
+            nPetals = parseInt(e.target.value);
+            petalValueEl.textContent = nPetals;
+            if (!isPlaying) resetAnimation();
+        });
+        
+        styleSelect.addEventListener('change', (e) => {
+            style = e.target.value;
+            if (!isPlaying) resetAnimation();
+        });
+        
+        animSpeedInput.addEventListener('input', (e) => {
+            animSpeed = parseInt(e.target.value);
+            speedValueEl.textContent = animSpeed + ' ms';
+            
+            // Restart animation with new speed if playing
+            if (isPlaying) {
+                stopAnimation();
+                startAnimation();
+            }
+        });
+        
+        totalStepsInput.addEventListener('input', (e) => {
+            totalSteps = parseInt(e.target.value);
+            stepsValueEl.textContent = totalSteps;
+            if (!isPlaying) resetAnimation();
+        });
+        
+        presetSelect.addEventListener('change', async (e) => {
+            const presetName = e.target.value;
+            if (!presetName) return;
+            
+            const response = await fetch('http://localhost:5001/api/aripan/presets');
+            const data = await response.json();
+            const preset = data.presets[presetName];
+            
+            if (preset) {
+                nPetals = preset.n_petals;
+                style = preset.style;
+                
+                nPetalsInput.value = nPetals;
+                petalValueEl.textContent = nPetals;
+                styleSelect.value = style;
+                
+                resetAnimation();
+            }
+        });
+        
+        // Initial load
+        fetchFrame(0);
+    </script>
+</body>
+</html>

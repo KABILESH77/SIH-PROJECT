@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flower Mandala Kolam — Designer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="controls">
+      <h2>Mandala Controls</h2>
+      <label>Petals N: <input id="inputN" type="number" value="10" min="1" max="72" step="1"></label>
+      <label>a (width): <input id="inputA" type="number" min="0" max="4" step="1" value="1"></label>
+      <label>b (height): <input id="inputB" type="number" min="0" max="4" step="1" value="1"></label>
+      <label>alpha factor: <input id="inputAlpha" type="number" min="0" max="10" step="1" value="2"></label>
+      <label>Scallop d: <input id="inputD" type="number" min="0.0" max="0.5" step="1" value="0"></label>
+      <label>Scallop m: <input id="inputM" type="number" min="1" max="240" step="1" value="40"></label>
+
+      <label>Outer R0: <input id="inputR0" type="number" min="1" max="12" step="1" value="5"></label>
+      <label>Kolam Size: <input id="inputSize" type="number" min="0.2" max="3.0" step="0.1" value="1.0"></label>
+      <label>Outer A: <input id="inputAout" type="number" min="0" max="2" step="1" value="0"></label>
+      <label>Outer m: <input id="inputMout" type="number" min="1" max="360" step="1" value="60"></label>
+
+      <h3>Outermost Wave</h3>
+      <label>Wave Radius: <input id="inputWaveR" type="number" min="1.0" max="12.0" step="1" value="7"></label>
+      <label>Wave Amp: <input id="inputWaveA" type="number" min="0.0" max="3.0" step="0.1" value="1"></label>
+      <label>Wave Height: <input id="inputWaveH" type="number" min="0.0" max="6.0" step="0.1" value="1.0"></label>
+      <label>Wave Freq: <input id="inputWaveM" type="number" min="1" max="360" step="1" value="24"></label>
+      <label>Wave Color: <input id="inputWaveColor" type="color" value="#ffffff"></label>
+      <label>Wave Width: <input id="inputWaveW" type="number" min="1" max="12" step="1" value="2"></label>
+
+      <label>Petal Color Start: <input id="colorStart" type="color" value="#ffd6e6"></label>
+      <label>Petal Color End: <input id="colorEnd" type="color" value="#d43b79"></label>
+      <label>Background: <input id="bgColor" type="color" value="#000000"></label>
+
+      <div class="buttons">
+        <button id="btnRandom">Randomize</button>
+        <button id="btnGenerate">Generate</button>
+        <button id="btnExport">Export PNG</button>
+      </div>
+
+      <h3>Presets</h3>
+      <div class="presets">
+        <button data-preset="classic">Classic</button>
+        <button data-preset="lace">Lace</button>
+        <button data-preset="dense">Dense</button>
+        <button data-preset="temple">Temple</button>
+        <button data-preset="floral">Floral</button>
+        <button data-preset="radial">Radial</button>
+        <button data-preset="ornate">Ornate</button>
+      </div>
+
+      <div id="presetMathPanel" class="preset-math">
+        <h4>Preset Math Details</h4>
+        <div id="presetMathContent">Select a preset to see the mathematical approach and formulas used to generate it.</div>
+      </div>
+      <p class="credits">Local UI — uses same math as Python mandala.</p>
+    </aside>
+
+    <main class="canvas-wrap">
+      <canvas id="mandalaCanvas"></canvas>
+    </main>
+    <aside class="right-panel">
+      <h3>Mathematical Approach</h3>
+      <table id="mathTable" class="math-table">
+        <thead><tr><th>Component</th><th>Approach / Formula</th></tr></thead>
+        <tbody>
+        </tbody>
+      </table>
+      <div id="rightPresetMath" class="preset-math">
+        <h4>Preset Math Details</h4>
+        <div id="presetMathContentRight">Select a preset to see formulas and brief notes.</div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

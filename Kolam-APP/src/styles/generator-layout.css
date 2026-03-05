@@ -1,0 +1,473 @@
+/* ============================================
+   Generator Layout System - Global Design
+   ============================================ */
+
+/* Main Container - 3 Column Layout */
+.generator-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr 320px;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: calc(100vh - 80px);
+  align-items: start; /* Align all columns at the top */
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1400px) {
+  .generator-layout {
+    grid-template-columns: 280px 1fr 280px;
+    gap: 20px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .generator-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .generator-sidebar {
+    order: 2;
+  }
+  
+  .generator-canvas {
+    order: 1;
+  }
+  
+  .generator-properties {
+    order: 3;
+  }
+}
+
+/* Sidebar Cards - Left & Right */
+.generator-sidebar,
+.generator-properties {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+  max-height: calc(100vh - 120px);
+}
+
+@media (max-width: 1024px) {
+  .generator-sidebar,
+  .generator-properties {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+/* Sidebar Section */
+.generator-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.generator-section-title {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.generator-section-title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+}
+
+/* Canvas Container - Center */
+.generator-canvas {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 24px; /* Match sidebar padding for alignment */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Start from top instead of center */
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0; /* Ensure no extra margin */
+}
+
+/* Larger canvas for MandalaArtPage */
+.generator-canvas[data-large-canvas="true"] {
+  min-height: 900px;
+  padding: 20px;
+}
+
+.generator-canvas[data-large-canvas="true"] .generator-canvas-content {
+  min-height: 850px;
+  width: 100%;
+}
+
+/* Dotted Grid Background - Auto Contrast */
+.generator-canvas::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Auto-contrast grid: light background uses dark dots, dark background uses light dots */
+  /* Default: subtle gray dots for light backgrounds */
+  background-image: 
+    radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Grid adapts to background - can be overridden per canvas if needed */
+.generator-canvas[data-bg-dark]::before {
+  background-image: 
+    radial-gradient(circle, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+}
+
+/* Enhanced grid for better visibility */
+.generator-canvas-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start; /* Start from top */
+  justify-content: center;
+  margin-top: 0; /* Ensure no extra margin */
+}
+
+/* Canvas Placeholder */
+.generator-canvas-placeholder {
+  text-align: center;
+  color: var(--color-muted);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+.generator-canvas-placeholder h3 {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+/* Form Controls */
+.generator-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.generator-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.generator-input,
+.generator-select,
+.generator-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-md);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: all 0.2s ease;
+}
+
+.generator-input:focus,
+.generator-select:focus,
+.generator-textarea:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+}
+
+.generator-input::placeholder {
+  color: var(--color-muted);
+}
+
+/* Color Input Group */
+.generator-color-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+.generator-color-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.generator-color-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.generator-color-input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  padding: 2px;
+}
+
+/* Quick Start Panel */
+.generator-quick-start {
+  background: linear-gradient(135deg, rgba(122, 31, 61, 0.05), rgba(217, 164, 65, 0.05));
+  border: 1px solid rgba(122, 31, 61, 0.1);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.generator-quick-start-title {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.generator-quick-start-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.generator-quick-start-list li {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  padding-left: 16px;
+  position: relative;
+}
+
+.generator-quick-start-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* Pro Tips Section */
+.generator-pro-tips {
+  background: rgba(217, 164, 65, 0.05);
+  border: 1px solid rgba(217, 164, 65, 0.2);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.generator-pro-tips-title {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.generator-pro-tips-content {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+/* Pattern Properties */
+.generator-property-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.generator-property-item:last-child {
+  border-bottom: none;
+}
+
+.generator-property-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.generator-property-value {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Button Styles */
+.generator-btn {
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.generator-btn-primary {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+.generator-btn-primary:hover {
+  background: color-mix(in srgb, var(--color-primary) 90%, black);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(16, 24, 40, 0.1);
+}
+
+.generator-btn-secondary {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.generator-btn-secondary:hover {
+  background: rgba(122, 31, 61, 0.05);
+  border-color: var(--color-primary);
+}
+
+/* Switch/Toggle Styles */
+.generator-switch-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.generator-switch-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+/* Slider Styles */
+.generator-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.generator-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.generator-slider-value {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Number Input Styles */
+.generator-number-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-md);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: all 0.2s ease;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.generator-number-input::-webkit-outer-spin-button,
+.generator-number-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.generator-number-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+}
+
+.generator-number-input:hover {
+  border-color: var(--color-primary);
+}
+
+.generator-input-hint {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-weight: 400;
+  margin-left: auto;
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  .generator-layout {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .generator-sidebar,
+  .generator-properties {
+    padding: 16px;
+  }
+  
+  .generator-canvas {
+    padding: 16px; /* Match sidebar padding on mobile */
+    min-height: 400px;
+    margin-top: 0; /* Ensure no extra margin */
+  }
+}
+

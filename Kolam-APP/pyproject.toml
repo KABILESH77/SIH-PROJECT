@@ -1,0 +1,10 @@
+# Kolam-APP Backend
+# Railway will use this to detect Python project
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+
+[tool.railway]
+# Build configuration
+buildCommand = "pip install -r backend-requirements.txt"
+startCommand = "cd backend && gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120"

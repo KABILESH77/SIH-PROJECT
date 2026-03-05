@@ -1,0 +1,87 @@
+/* ============================================
+   Canvas Enhancements - Auto-Contrast System
+   ============================================ */
+
+/* Grid Background with Auto-Contrast */
+.generator-canvas {
+  /* Grid will use auto-contrast via CSS variable */
+  --grid-color: rgba(0, 0, 0, 0.08);
+}
+
+.generator-canvas::before {
+  background-image: 
+    radial-gradient(circle, var(--grid-color) 1px, transparent 1px);
+}
+
+/* Enhanced Dot Styles */
+.kolam-dot {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+  transition: all 0.2s ease;
+  shape-rendering: geometricPrecision;
+}
+
+.kolam-dot:hover {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* Enhanced Line/Path Styles */
+.kolam-path,
+.kolam-line {
+  transition: stroke-width 0.2s ease, filter 0.2s ease;
+  shape-rendering: geometricPrecision;
+}
+
+.kolam-path:hover,
+.kolam-line:hover {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+  cursor: pointer;
+}
+
+/* High Contrast Mode */
+.kolam-high-contrast .kolam-dot {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.kolam-high-contrast .kolam-dot:hover {
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  transform: scale(1.15);
+}
+
+.kolam-high-contrast .kolam-path,
+.kolam-high-contrast .kolam-line {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.kolam-high-contrast .kolam-path:hover,
+.kolam-high-contrast .kolam-line:hover {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Grid dots enhancement */
+.kolam-grid-dot {
+  filter: drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.1));
+}
+
+/* Smooth animations */
+.kolam-svg {
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.08));
+  transition: filter 0.2s ease;
+}
+
+/* Active/Hover states for interactive elements */
+.kolam-dot:active,
+.kolam-path:active,
+.kolam-line:active {
+  opacity: 0.8;
+}
+
+/* Focus states for accessibility */
+.kolam-dot:focus-visible,
+.kolam-path:focus-visible,
+.kolam-line:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+

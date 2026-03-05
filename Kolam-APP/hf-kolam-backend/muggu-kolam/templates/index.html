@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muggu (Other Patterns) Recreator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-surface: #FFFFFF;
+            --color-primary: #7A1F3D;
+            --color-accent: #D9A441;
+            --color-text: #1F2937;
+            --color-muted: #6B7280;
+            --color-bg: #F9FAFB;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 20px;
+        }
+
+        .header-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--color-muted);
+            font-size: 1em;
+            font-weight: 400;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 320px 1fr 320px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .control-panel {
+            background: var(--color-surface);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+
+        .right-sidebar {
+            background: var(--color-surface);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+
+        .display-area {
+            background: var(--color-surface);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-section {
+            margin-bottom: 24px;
+        }
+
+        .control-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .section-header .icon {
+            font-size: 1.1em;
+            color: var(--color-primary);
+        }
+
+        .section-header h3 {
+            font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+            color: var(--color-text);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--color-text);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 4px;
+            background: var(--color-surface);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            font-size: 0.875rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        select:hover, input[type="number"]:hover {
+            border-color: var(--color-primary);
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+            border-color: var(--color-accent);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin: 8px 0 4px 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            cursor: pointer;
+            border: none;
+        }
+
+        .range-hint {
+            font-size: 0.75rem;
+            color: var(--color-muted);
+            margin-top: 2px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: var(--color-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: color-mix(in srgb, var(--color-primary) 90%, black);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(122, 31, 61, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .preset-btn {
+            background: linear-gradient(135deg, rgba(122, 31, 61, 0.05), rgba(217, 164, 65, 0.05));
+            color: var(--color-primary);
+            padding: 10px 8px;
+            font-size: 0.8em;
+            font-weight: 500;
+            border: 1px solid rgba(122, 31, 61, 0.1);
+        }
+
+        .preset-btn:hover {
+            background: linear-gradient(135deg, rgba(122, 31, 61, 0.1), rgba(217, 164, 65, 0.1));
+            box-shadow: none;
+            transform: none;
+            border-color: var(--color-primary);
+        }
+
+        #kolamCanvas {
+            max-width: 100%;
+            border-radius: var(--radius-md);
+            background: #0a0a1a;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .canvas-container {
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            border: 1px dashed rgba(0, 0, 0, 0.1);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .loading {
+            display: none;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid var(--color-primary);
+            width: 40px;
+            height: 40px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 15px auto;
+        }
+
+        .loading p {
+            color: var(--color-muted);
+            font-size: 0.875rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .pattern-info {
+            margin-top: 15px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, rgba(122, 31, 61, 0.05), rgba(217, 164, 65, 0.05));
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--color-primary);
+            text-align: left;
+            width: 100%;
+        }
+
+        .pattern-title {
+            font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .download-btn {
+            background: var(--color-accent);
+            margin-top: 12px;
+            width: auto;
+            padding: 10px 24px;
+        }
+
+        .download-btn:hover {
+            background: color-mix(in srgb, var(--color-accent) 90%, black);
+            box-shadow: 0 4px 12px rgba(217, 164, 65, 0.3);
+        }
+
+        .color-palette-preview {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+        }
+
+        .color-box {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--color-surface);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            background: rgba(122, 31, 61, 0.03);
+            border-radius: var(--radius-md);
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--color-primary);
+        }
+
+        .checkbox-container label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .step-controls {
+            display: none;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .step-controls.visible {
+            display: flex;
+        }
+
+        .step-btn {
+            flex: 1;
+            padding: 10px;
+            background: linear-gradient(135deg, rgba(122, 31, 61, 0.05), rgba(217, 164, 65, 0.05));
+            color: var(--color-primary);
+            font-size: 0.85em;
+            border: 1px solid rgba(122, 31, 61, 0.1);
+        }
+
+        .step-btn:hover {
+            background: linear-gradient(135deg, rgba(122, 31, 61, 0.1), rgba(217, 164, 65, 0.1));
+        }
+
+        .step-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--color-muted);
+        }
+
+        /* Right Sidebar - Math Info Styles */
+        .math-info {
+            display: none;
+        }
+
+        .math-info.visible {
+            display: block;
+        }
+
+        .current-phase {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .phase-icon {
+            width: 20px;
+            height: 20px;
+            background: rgba(122, 31, 61, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            color: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .phase-title {
+            font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+            font-weight: 600;
+            color: var(--color-text);
+            font-size: 1em;
+            line-height: 1.4;
+        }
+
+        .formula-box {
+            background: rgba(217, 164, 65, 0.05);
+            border: 1px solid rgba(217, 164, 65, 0.2);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: var(--color-primary);
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .math-description {
+            color: var(--color-muted);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .parameters-section h5 {
+            color: var(--color-text);
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .parameters-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .parameters-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 0.85em;
+            color: var(--color-muted);
+        }
+
+        .parameters-list li::before {
+            content: "•";
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        .param-name {
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        .step-progress-bar {
+            background: rgba(0, 0, 0, 0.1);
+            height: 6px;
+            border-radius: 3px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+
+        .step-progress-fill {
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .step-progress-text {
+            font-size: 0.8em;
+            color: var(--color-muted);
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .sidebar-placeholder {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--color-muted);
+        }
+
+        .sidebar-placeholder p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .placeholder-text {
+            color: var(--color-muted);
+            padding: 60px 20px;
+        }
+
+        .placeholder-text h2 {
+            font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+            color: var(--color-primary);
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .placeholder-text p {
+            font-size: 0.95em;
+            margin-bottom: 6px;
+        }
+
+        .param-input-container {
+            margin-bottom: 14px;
+        }
+
+        .param-input-container label {
+            margin-bottom: 6px;
+        }
+
+        .param-input-container input[type="number"] {
+            margin-bottom: 0;
+        }
+
+        .param-range-hint {
+            font-size: 0.75rem;
+            color: var(--color-muted);
+            margin-top: 4px;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 280px 1fr;
+            }
+
+            .right-sidebar {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .control-panel, .right-sidebar {
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-icon">🌸</div>
+            <h1>Muggu (Other Patterns) Recreator</h1>
+            <p class="subtitle">Sacred Geometry from South Indian Traditions</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="control-section">
+                    <div class="section-header">
+                        <span class="icon">⚙️</span>
+                        <h3>Parameters</h3>
+                    </div>
+                    
+                    <label for="patternCategory">Pattern Category</label>
+                    <select id="patternCategory">
+                        <option value="">Choose a category...</option>
+                        <option value="traditional">Traditional</option>
+                        <option value="advanced_curves">Advanced Curves</option>
+                        <option value="geometric">Geometric</option>
+                    </select>
+
+                    <label for="patternType">Pattern Type</label>
+                    <select id="patternType" disabled>
+                        <option value="">Select category first...</option>
+                    </select>
+                </div>
+
+                <div class="control-section">
+                    <label for="colorPalette">Color Palette</label>
+                    <select id="colorPalette">
+                        <option value="traditional">Traditional</option>
+                        <option value="rangoli">Rangoli</option>
+                        <option value="sunset">Sunset</option>
+                        <option value="ocean">Ocean</option>
+                        <option value="earth">Earth</option>
+                        <option value="neon">Neon</option>
+                    </select>
+                    <div id="palettePreview" class="color-palette-preview"></div>
+                </div>
+
+                <div class="control-section">
+                    <div id="patternParams">
+                        <p style="color: #999; font-style: italic; font-size: 0.85em;">Select a pattern to see parameters...</p>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label>Drawing Speed (ms)</label>
+                    <input type="number" id="animationSpeed" min="1" max="20" step="1" value="5">
+                    <div class="range-hint">Lower = Faster (1 - 20)</div>
+                </div>
+
+                <div class="control-section">
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="stepByStepMode">
+                        <label for="stepByStepMode">Step-by-Step Mode</label>
+                    </div>
+                    <div class="step-controls" id="stepControls">
+                        <button class="step-btn" id="prevStepBtn" onclick="prevStep()" disabled>← Previous</button>
+                        <button class="step-btn" id="nextStepBtn" onclick="nextStep()" disabled>Next →</button>
+                    </div>
+                </div>
+
+                <button id="generateBtn" onclick="generatePattern()">Generate Pattern</button>
+                
+                <div class="control-section" style="margin-top: 16px;">
+                    <div class="section-header">
+                        <span class="icon">⚡</span>
+                        <h3>Quick Presets</h3>
+                    </div>
+                    <div class="preset-buttons">
+                        <button class="preset-btn" onclick="loadPreset('heart_muggu_traditional')">💜 Heart Muggu</button>
+                        <button class="preset-btn" onclick="loadPreset('heart_muggu_simple')">💗 Simple Hearts</button>
+                        <button class="preset-btn" onclick="loadPreset('heart_muggu_grand')">👑 Grand Muggu</button>
+                        <button class="preset-btn" onclick="loadPreset('maurer_beauty')">Maurer Rose</button>
+                        <button class="preset-btn" onclick="loadPreset('butterfly_elegant')">Butterfly</button>
+                        <button class="preset-btn" onclick="loadPreset('lotus_traditional')">Lotus</button>
+                        <button class="preset-btn" onclick="loadPreset('rangoli_festive')">Rangoli Star</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Display Area -->
+            <div class="display-area">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Generating your beautiful kolam...</p>
+                </div>
+                
+                <div id="patternDisplay" style="width: 100%;">
+                    <div class="canvas-container" id="canvasContainer">
+                        <canvas id="kolamCanvas" width="500" height="500" style="display: none;"></canvas>
+                        <img id="kolamImage" src="" alt="Your kolam pattern will appear here" style="display: none;">
+                        <div id="placeholderText" class="placeholder-text">
+                            <h2>✨ Welcome to Kolam Designer</h2>
+                            <p>Select a pattern category and type from the left panel</p>
+                            <p>Customize the parameters and click Generate!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="patternInfo" class="pattern-info" style="display: none;">
+                    <div class="pattern-title" id="patternTitle"></div>
+                </div>
+
+                <button class="download-btn" id="downloadBtn" style="display: none;" onclick="downloadPattern()">
+                    💾 Download Pattern
+                </button>
+            </div>
+
+            <!-- Right Sidebar - Mathematical Approach -->
+            <div class="right-sidebar">
+                <div class="control-section">
+                    <div class="section-header">
+                        <span class="icon">ℹ️</span>
+                        <h3>Mathematical Approach</h3>
+                    </div>
+                </div>
+                
+                <div id="mathInfoPlaceholder" class="sidebar-placeholder">
+                    <p>Formulas used for each drawing phase</p>
+                    <p style="margin-top: 12px; font-size: 0.85em;">Generate a pattern to see the mathematical approach.</p>
+                </div>
+
+                <div id="mathInfo" class="math-info">
+                    <div class="current-phase">
+                        <div class="phase-icon">i</div>
+                        <div class="phase-title" id="stepNumber">Current Phase</div>
+                    </div>
+                    
+                    <div class="formula-box" id="mathFormula"></div>
+                    
+                    <div class="math-description" id="mathDescription"></div>
+                    
+                    <div class="step-progress-bar">
+                        <div class="step-progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="step-progress-text" id="stepProgress">Progress: 0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dynamically determine API base URL based on current location
+        const API_BASE = window.location.origin + '/muggu/api';
+        let availablePatterns = {};
+        let currentImageData = null;
+        let animationId = null;
+        let isAnimating = false;
+        
+        // Step-by-step mode variables
+        let stepByStepMode = false;
+        let currentCurves = [];
+        let currentStepIndex = 0;
+        let drawnSteps = []; // Store canvas states for each step
+        let currentPatternType = '';
+        let stepSegments = []; // Segments for step-by-step drawing
+        let pointsPerStep = 50; // Number of points to draw per step
+
+        // Mathematical descriptions for each pattern type
+        const mathDescriptions = {
+            'maurer_rose': {
+                name: 'Maurer Rose',
+                formula: 'r = radius · sin(n·θ)\nPoints connected at angles k·d°',
+                description: 'A Maurer rose connects points on a rose curve at regular angular intervals (d degrees). The parameter n determines the number of petals, while d creates intricate geometric patterns.'
+            },
+            'butterfly': {
+                name: 'Butterfly Curve',
+                formula: 'x = sin(t)·(e^cos(t) - 2·cos(4t) - sin⁵(t/12))\ny = cos(t)·(e^cos(t) - 2·cos(4t) - sin⁵(t/12))',
+                description: 'The butterfly curve is a transcendental plane curve discovered by Temple H. Fay. It creates a beautiful butterfly-like shape using exponential and trigonometric functions.'
+            },
+            'lotus_mandala': {
+                name: 'Lotus Mandala',
+                formula: 'Parametric petals with layer rotation\nPetal width: w·t·(1-t)\nRotation offset: π/petals for alternating layers',
+                description: 'The lotus mandala creates layered petal patterns. Each layer is rotated slightly from the previous to create a blooming lotus effect. The petals use parametric curves for smooth shapes.'
+            },
+            'rangoli_star': {
+                name: 'Rangoli Star',
+                formula: 'Star points: r_outer at even indices\nr_inner at odd indices\nAngle: π·i/n_points - π/2',
+                description: 'The rangoli star creates traditional Indian floor art patterns. Multiple layers of stars with alternating inner and outer radii create depth and symmetry.'
+            },
+            'heart_muggu': {
+                name: 'Telugu Heart Muggu',
+                formula: 'Heart: x = 16·sin³(t), y = 13·cos(t) - 5·cos(2t) - 2·cos(3t) - cos(4t)\nCurls: r = size · e^(-t/3.5)',
+                description: 'Traditional Telugu Muggu pattern (27 dots, 9 pattern). Features 8 large magenta hearts, blue and red hearts in concentric rings, green leaves, and decorative border curls. Each element is placed using polar coordinates with 8-fold symmetry.'
+            }
+        };
+
+        // Color palettes for preview
+        const palettes = {
+            'traditional': ['#FFFFFF', '#FFD700', '#FF6B6B', '#4ECDC4'],
+            'sunset': ['#FF6B6B', '#FFA07A', '#FFD93D', '#6BCB77'],
+            'ocean': ['#48CAE4', '#00B4D8', '#0077B6', '#90E0EF'],
+            'earth': ['#D4A373', '#CCD5AE', '#E9EDC9', '#FEFAE0'],
+            'neon': ['#FF00FF', '#00FFFF', '#FFFF00', '#FF0080'],
+            'rangoli': ['#FF1744', '#FFEB3B', '#76FF03', '#00E5FF', '#D500F9']
+        };
+
+        // Pattern parameters configuration
+        const parameterConfigs = {
+            'maurer_rose': [
+                {name: 'n', label: 'Rose Petals (n)', type: 'number', min: 2, max: 12, step: 1, default: 6},
+                {name: 'd', label: 'Angle Degree (d)', type: 'number', min: 10, max: 179, step: 1, default: 71},
+                {name: 'radius', label: 'Size', type: 'number', min: 1, max: 5, step: 1, default: 3}
+            ],
+            'butterfly': [
+                {name: 'scale', label: 'Scale', type: 'number', min: 1, max: 3, step: 1, default: 2}
+            ],
+            'lotus_mandala': [
+                {name: 'petals', label: 'Petals per Layer', type: 'number', min: 4, max: 16, step: 1, default: 8},
+                {name: 'layers', label: 'Number of Layers', type: 'number', min: 2, max: 6, step: 1, default: 3},
+                {name: 'radius', label: 'Size', type: 'number', min: 2, max: 5, step: 1, default: 3}
+            ],
+            'rangoli_star': [
+                {name: 'n_points', label: 'Star Points', type: 'number', min: 4, max: 16, step: 1, default: 8},
+                {name: 'layers', label: 'Layers', type: 'number', min: 2, max: 8, step: 1, default: 4},
+                {name: 'radius', label: 'Size', type: 'number', min: 2, max: 5, step: 1, default: 3}
+            ],
+            'heart_muggu': [
+                // Design parameters
+                {name: 'num_main_hearts', label: '💜 Main Hearts Count', type: 'number', min: 4, max: 12, step: 1, default: 8},
+                {name: 'main_heart_size', label: '💜 Main Heart Size', type: 'number', min: 1.5, max: 4, step: 0.5, default: 2.6},
+                {name: 'num_blue_hearts', label: '💙 Blue Hearts Count', type: 'number', min: 4, max: 16, step: 1, default: 8},
+                {name: 'num_red_hearts', label: '❤️ Red Hearts Count', type: 'number', min: 4, max: 16, step: 1, default: 8},
+                {name: 'num_pink_hearts', label: '💗 Pink Hearts Count', type: 'number', min: 4, max: 16, step: 1, default: 8},
+                {name: 'border_curl_layers', label: '🌀 Border Curl Layers', type: 'number', min: 0, max: 4, step: 1, default: 4},
+                {name: 'show_center_diamond', label: '💎 Show Center Diamond', type: 'checkbox', default: true},
+                {name: 'show_inner_leaves', label: '🌿 Show Inner Leaves', type: 'checkbox', default: true},
+                // Color parameters
+                {name: 'magenta', label: '💜 Large Hearts Color', type: 'color', default: '#FF00FF'},
+                {name: 'pink', label: '💗 Small Hearts Color', type: 'color', default: '#FF1493'},
+                {name: 'blue', label: '💙 Blue Hearts Color', type: 'color', default: '#0066FF'},
+                {name: 'green', label: '💚 Green Leaves Color', type: 'color', default: '#00DD00'},
+                {name: 'red', label: '❤️ Red Hearts Color', type: 'color', default: '#FF0000'},
+                {name: 'white', label: '🤍 Border Curls Color', type: 'color', default: '#FFFFFF'}
+            ]
+        };
+
+        // Initialize
+        async function init() {
+            await loadPatterns();
+            updatePalettePreview();
+            
+            document.getElementById('patternCategory').addEventListener('change', onCategoryChange);
+            document.getElementById('patternType').addEventListener('change', onPatternTypeChange);
+            document.getElementById('colorPalette').addEventListener('change', updatePalettePreview);
+            
+            // Animation speed slider
+            document.getElementById('animationSpeed').addEventListener('input', (e) => {
+                document.getElementById('speed-value').textContent = e.target.value;
+            });
+            
+            // Step-by-step mode checkbox
+            document.getElementById('stepByStepMode').addEventListener('change', (e) => {
+                stepByStepMode = e.target.checked;
+                const stepControls = document.getElementById('stepControls');
+                if (stepByStepMode) {
+                    stepControls.classList.add('visible');
+                } else {
+                    stepControls.classList.remove('visible');
+                }
+            });
+        }
+
+        async function loadPatterns() {
+            try {
+                const response = await fetch(`${API_BASE}/patterns`);
+                availablePatterns = await response.json();
+            } catch (error) {
+                console.error('Error loading patterns:', error);
+            }
+        }
+
+        function onCategoryChange() {
+            const category = document.getElementById('patternCategory').value;
+            const patternTypeSelect = document.getElementById('patternType');
+            
+            patternTypeSelect.innerHTML = '<option value="">Choose a pattern...</option>';
+            
+            if (category && availablePatterns[category]) {
+                patternTypeSelect.disabled = false;
+                availablePatterns[category].forEach(pattern => {
+                    const option = document.createElement('option');
+                    option.value = pattern;
+                    option.textContent = pattern.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    patternTypeSelect.appendChild(option);
+                });
+            } else {
+                patternTypeSelect.disabled = true;
+            }
+            
+            document.getElementById('patternParams').innerHTML = '<p style="color: #888; font-style: italic;">Select a pattern to see parameters...</p>';
+        }
+
+        function onPatternTypeChange() {
+            const patternType = document.getElementById('patternType').value;
+            const paramsContainer = document.getElementById('patternParams');
+            
+            if (patternType && parameterConfigs[patternType]) {
+                paramsContainer.innerHTML = '';
+                const params = parameterConfigs[patternType];
+                
+                params.forEach(param => {
+                    const div = document.createElement('div');
+                    div.className = 'param-input-container';
+                    
+                    const label = document.createElement('label');
+                    label.textContent = param.label;
+                    label.setAttribute('for', `param-${param.name}`);
+                    
+                    if (param.type === 'color') {
+                        // Color picker input
+                        const colorWrapper = document.createElement('div');
+                        colorWrapper.style.display = 'flex';
+                        colorWrapper.style.alignItems = 'center';
+                        colorWrapper.style.gap = '10px';
+                        
+                        const input = document.createElement('input');
+                        input.type = 'color';
+                        input.id = `param-${param.name}`;
+                        input.name = param.name;
+                        input.value = param.default;
+                        input.style.width = '50px';
+                        input.style.height = '36px';
+                        input.style.cursor = 'pointer';
+                        input.style.border = '2px solid #ddd';
+                        input.style.borderRadius = '6px';
+                        input.style.padding = '2px';
+                        
+                        const hexDisplay = document.createElement('span');
+                        hexDisplay.textContent = param.default;
+                        hexDisplay.style.fontFamily = 'monospace';
+                        hexDisplay.style.fontSize = '0.85em';
+                        hexDisplay.style.color = '#666';
+                        
+                        input.addEventListener('input', (e) => {
+                            hexDisplay.textContent = e.target.value.toUpperCase();
+                        });
+                        
+                        colorWrapper.appendChild(input);
+                        colorWrapper.appendChild(hexDisplay);
+                        
+                        div.appendChild(label);
+                        div.appendChild(colorWrapper);
+                    } else if (param.type === 'checkbox') {
+                        // Checkbox input
+                        const checkWrapper = document.createElement('div');
+                        checkWrapper.style.display = 'flex';
+                        checkWrapper.style.alignItems = 'center';
+                        checkWrapper.style.gap = '10px';
+                        
+                        const input = document.createElement('input');
+                        input.type = 'checkbox';
+                        input.id = `param-${param.name}`;
+                        input.name = param.name;
+                        input.checked = param.default;
+                        input.style.width = '20px';
+                        input.style.height = '20px';
+                        input.style.cursor = 'pointer';
+                        input.style.accentColor = '#667eea';
+                        
+                        checkWrapper.appendChild(input);
+                        checkWrapper.appendChild(label);
+                        label.style.cursor = 'pointer';
+                        label.onclick = () => input.click();
+                        
+                        div.appendChild(checkWrapper);
+                    } else {
+                        // Number input
+                        const input = document.createElement('input');
+                        input.type = 'number';
+                        input.id = `param-${param.name}`;
+                        input.name = param.name;
+                        input.min = param.min;
+                        input.max = param.max;
+                        input.step = param.step;
+                        input.value = param.default;
+                        
+                        const hint = document.createElement('div');
+                        hint.className = 'param-range-hint';
+                        hint.textContent = `Range: ${param.min} - ${param.max}`;
+                        
+                        div.appendChild(label);
+                        div.appendChild(input);
+                        div.appendChild(hint);
+                    }
+                    
+                    paramsContainer.appendChild(div);
+                });
+            } else {
+                paramsContainer.innerHTML = '<p style="color: #888; font-style: italic;">No parameters needed for this pattern.</p>';
+            }
+        }
+
+        function updatePalettePreview() {
+            const palette = document.getElementById('colorPalette').value;
+            const previewDiv = document.getElementById('palettePreview');
+            previewDiv.innerHTML = '';
+            
+            if (palettes[palette]) {
+                palettes[palette].forEach(color => {
+                    const box = document.createElement('div');
+                    box.className = 'color-box';
+                    box.style.backgroundColor = color;
+                    previewDiv.appendChild(box);
+                });
+            }
+        }
+
+        async function generatePattern() {
+            const patternType = document.getElementById('patternType').value;
+            const palette = document.getElementById('colorPalette').value;
+            
+            if (!patternType) {
+                alert('Please select a pattern type first!');
+                return;
+            }
+            
+            // Stop any ongoing animation
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            isAnimating = false;
+            
+            // Reset step-by-step state
+            currentStepIndex = 0;
+            drawnSteps = [];
+            currentPatternType = patternType;
+            
+            // Collect parameters
+            const parameters = {};
+            const paramInputs = document.querySelectorAll('#patternParams input');
+            paramInputs.forEach(input => {
+                if (input.type === 'color') {
+                    parameters[input.name] = input.value;
+                } else if (input.type === 'checkbox') {
+                    parameters[input.name] = input.checked;
+                } else {
+                    parameters[input.name] = parseFloat(input.value);
+                }
+            });
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('kolamCanvas').style.display = 'none';
+            document.getElementById('kolamImage').style.display = 'none';
+            document.getElementById('placeholderText').style.display = 'none';
+            document.getElementById('patternInfo').style.display = 'none';
+            document.getElementById('downloadBtn').style.display = 'none';
+            document.getElementById('mathInfo').classList.remove('visible');
+            document.getElementById('mathInfoPlaceholder').style.display = 'none';
+            
+            try {
+                // Use realtime endpoint for all patterns (including heart_muggu with step-by-step)
+                const response = await fetch(`${API_BASE}/generate_realtime`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        pattern_type: patternType,
+                        parameters: parameters,
+                        palette: palette
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.curves) {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('patternTitle').textContent = data.title;
+                    document.getElementById('patternInfo').style.display = 'block';
+                    
+                    // Store curves for step-by-step mode
+                    currentCurves = data.curves;
+                    
+                    if (stepByStepMode) {
+                        // Initialize step-by-step mode
+                        if (data.is_heart_muggu) {
+                            initStepByStepModeHeartMuggu(data.curves, data.title);
+                        } else {
+                            initStepByStepMode(data.curves, data.title);
+                        }
+                    } else {
+                        // Start real-time drawing
+                        if (data.is_heart_muggu) {
+                            drawHeartMugguRealtime(data.curves, data.title);
+                        } else {
+                            drawPatternRealtime(data.curves, data.title);
+                        }
+                    }
+                } else {
+                    document.getElementById('loading').style.display = 'none';
+                    alert('Error generating pattern: ' + (data.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading').style.display = 'none';
+                alert('Failed to generate pattern. Make sure the server is running.');
+            }
+        }
+
+        function initStepByStepMode(curves, title) {
+            const canvas = document.getElementById('kolamCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            const displayArea = document.querySelector('.display-area');
+            const size = Math.min(displayArea.clientWidth - 60, 600);
+            canvas.width = size;
+            canvas.height = size;
+            canvas.style.display = 'block';
+            
+            // Clear canvas with background
+            ctx.fillStyle = '#0a0a1a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Create segments for step-by-step drawing
+            // Break down curves with many points into smaller segments
+            stepSegments = [];
+            curves.forEach((curve, curveIndex) => {
+                const points = curve.points;
+                const color = curve.color;
+                
+                // Break curve into segments of pointsPerStep points each
+                for (let i = 0; i < points.length - 1; i += pointsPerStep) {
+                    const endIndex = Math.min(i + pointsPerStep, points.length - 1);
+                    stepSegments.push({
+                        curveIndex: curveIndex,
+                        startIndex: i,
+                        endIndex: endIndex,
+                        points: points.slice(i, endIndex + 1),
+                        color: color,
+                        totalCurves: curves.length
+                    });
+                }
+            });
+            
+            // Store initial state
+            drawnSteps = [canvas.toDataURL()];
+            currentStepIndex = 0;
+            
+            // Update UI
+            updateStepControls();
+            updateMathInfo(0);
+            
+            document.getElementById('mathInfo').classList.add('visible');
+        }
+
+        function updateStepControls() {
+            const prevBtn = document.getElementById('prevStepBtn');
+            const nextBtn = document.getElementById('nextStepBtn');
+            
+            prevBtn.disabled = currentStepIndex <= 0;
+            nextBtn.disabled = currentStepIndex >= stepSegments.length;
+            
+            // Update progress
+            const totalSteps = stepSegments.length;
+            document.getElementById('stepProgress').textContent = 
+                `Progress: Step ${currentStepIndex} / ${totalSteps}`;
+        }
+
+        function updateMathInfo(stepIndex) {
+            const mathInfo = mathDescriptions[currentPatternType];
+            if (!mathInfo) return;
+            
+            const totalSteps = stepSegments.length;
+            
+            if (stepIndex === 0) {
+                document.getElementById('stepNumber').textContent = 'Ready to draw';
+                document.getElementById('mathDescription').textContent = 
+                    `${mathInfo.description}\n\nClick "Next" to start drawing step by step. Total steps: ${totalSteps}`;
+            } else {
+                const segment = stepSegments[stepIndex - 1];
+                const curveNum = segment ? segment.curveIndex + 1 : 1;
+                const color = segment ? segment.color : 'N/A';
+                
+                document.getElementById('stepNumber').textContent = `Step ${stepIndex} of ${totalSteps}`;
+                document.getElementById('mathDescription').textContent = 
+                    `${mathInfo.description}\n\nDrawing curve ${curveNum} of ${currentCurves.length}\nColor: ${color}\nPoints in this segment: ${segment ? segment.points.length : 0}`;
+            }
+            
+            document.getElementById('mathFormula').textContent = mathInfo.formula;
+        }
+
+        function nextStep() {
+            if (currentStepIndex >= stepSegments.length) return;
+            
+            const canvas = document.getElementById('kolamCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const segment = stepSegments[currentStepIndex];
+            const points = segment.points;
+            const color = segment.color;
+            
+            // Draw this segment
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            
+            if (points.length > 0) {
+                ctx.moveTo(points[0][0] * canvas.width, points[0][1] * canvas.height);
+                for (let i = 1; i < points.length; i++) {
+                    ctx.lineTo(points[i][0] * canvas.width, points[i][1] * canvas.height);
+                }
+                ctx.stroke();
+            }
+            
+            currentStepIndex++;
+            
+            // Store state
+            drawnSteps.push(canvas.toDataURL());
+            
+            updateStepControls();
+            updateMathInfo(currentStepIndex);
+            
+            // Check if complete
+            if (currentStepIndex >= stepSegments.length) {
+                document.getElementById('downloadBtn').style.display = 'block';
+                currentImageData = canvas.toDataURL('image/png').split(',')[1];
+            }
+        }
+
+        function prevStep() {
+            if (currentStepIndex <= 0) return;
+            
+            currentStepIndex--;
+            
+            // Restore previous state
+            const canvas = document.getElementById('kolamCanvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            img.onload = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+            };
+            img.src = drawnSteps[currentStepIndex];
+            
+            // Remove last state
+            drawnSteps.pop();
+            
+            updateStepControls();
+            updateMathInfo(currentStepIndex);
+            
+            // Hide download button if not complete
+            document.getElementById('downloadBtn').style.display = 'none';
+        }
+
+        function drawPatternRealtime(curves, title) {
+            const canvas = document.getElementById('kolamCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size based on display area
+            const displayArea = document.querySelector('.display-area');
+            const size = Math.min(displayArea.clientWidth - 60, 600);
+            canvas.width = size;
+            canvas.height = size;
+            canvas.style.display = 'block';
+            
+            // Clear canvas with background
+            ctx.fillStyle = '#0a0a1a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Get animation speed from slider
+            const speedSlider = document.getElementById('animationSpeed');
+            const pointsPerFrame = parseInt(speedSlider.value);
+            
+            // Drawing state
+            let currentCurveIndex = 0;
+            let currentPointIndex = 0;
+            
+            // Show math info during animation
+            currentPatternType = document.getElementById('patternType').value;
+            updateMathInfoForAnimation(currentCurveIndex, curves.length);
+            document.getElementById('mathInfo').classList.add('visible');
+            
+            isAnimating = true;
+            
+            function animate() {
+                if (!isAnimating) return;
+                
+                // Get current speed (allows dynamic speed changes)
+                const currentSpeed = parseInt(document.getElementById('animationSpeed').value);
+                
+                if (currentCurveIndex >= curves.length) {
+                    // Animation complete
+                    isAnimating = false;
+                    document.getElementById('downloadBtn').style.display = 'block';
+                    // Store canvas data for download
+                    currentImageData = canvas.toDataURL('image/png').split(',')[1];
+                    updateMathInfoForAnimation(curves.length, curves.length);
+                    return;
+                }
+                
+                const curve = curves[currentCurveIndex];
+                const points = curve.points;
+                const color = curve.color;
+                
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                
+                // Draw multiple points per frame based on speed
+                for (let i = 0; i < currentSpeed && currentPointIndex < points.length - 1; i++) {
+                    const x1 = points[currentPointIndex][0] * canvas.width;
+                    const y1 = points[currentPointIndex][1] * canvas.height;
+                    const x2 = points[currentPointIndex + 1][0] * canvas.width;
+                    const y2 = points[currentPointIndex + 1][1] * canvas.height;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.stroke();
+                    
+                    currentPointIndex++;
+                }
+                
+                // Move to next curve if current one is complete
+                if (currentPointIndex >= points.length - 1) {
+                    currentCurveIndex++;
+                    currentPointIndex = 0;
+                    updateMathInfoForAnimation(currentCurveIndex, curves.length);
+                }
+                
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+
+        function updateMathInfoForAnimation(currentCurve, totalCurves) {
+            const mathInfo = mathDescriptions[currentPatternType];
+            if (!mathInfo) return;
+            
+            const isComplete = currentCurve >= totalCurves;
+            
+            document.getElementById('stepNumber').textContent = 
+                isComplete ? 'Drawing Complete!' : `Drawing curve ${currentCurve + 1} of ${totalCurves}`;
+            document.getElementById('mathFormula').textContent = mathInfo.formula;
+            document.getElementById('mathDescription').textContent = mathInfo.description;
+            document.getElementById('stepProgress').textContent = 
+                isComplete 
+                    ? `✨ All ${totalCurves} curves drawn successfully!` 
+                    : `Progress: ${Math.round((currentCurve / totalCurves) * 100)}%`;
+        }
+
+        // ===== HEART MUGGU SPECIAL DRAWING FUNCTIONS =====
+        
+        function drawHeartMugguRealtime(curves, title) {
+            const canvas = document.getElementById('kolamCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            const displayArea = document.querySelector('.display-area');
+            const size = Math.min(displayArea.clientWidth - 60, 600);
+            canvas.width = size;
+            canvas.height = size;
+            canvas.style.display = 'block';
+            
+            // Clear canvas with black background
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Coordinate transformation: heart muggu uses -11 to 11 range
+            const scale = canvas.width / 24;  // -12 to 12 range with padding
+            const offsetX = canvas.width / 2;
+            const offsetY = canvas.height / 2;
+            
+            function transformX(x) { return x * scale + offsetX; }
+            function transformY(y) { return -y * scale + offsetY; }  // Flip Y
+            
+            let currentCurveIndex = 0;
+            isAnimating = true;
+            
+            currentPatternType = 'heart_muggu';
+            updateMathInfoForHeartMuggu(currentCurveIndex, curves.length, curves[0]?.name || '');
+            document.getElementById('mathInfo').classList.add('visible');
+            
+            function animate() {
+                if (!isAnimating || currentCurveIndex >= curves.length) {
+                    if (currentCurveIndex >= curves.length) {
+                        document.getElementById('downloadBtn').style.display = 'block';
+                        currentImageData = canvas.toDataURL('image/png').split(',')[1];
+                        updateMathInfoForHeartMuggu(curves.length, curves.length, 'Complete!');
+                    }
+                    isAnimating = false;
+                    return;
+                }
+                
+                const curve = curves[currentCurveIndex];
+                const points = curve.points;
+                const color = curve.color;
+                const fill = curve.fill;
+                const linewidth = curve.linewidth || 2;
+                
+                ctx.beginPath();
+                
+                if (points.length > 0) {
+                    ctx.moveTo(transformX(points[0][0]), transformY(points[0][1]));
+                    for (let i = 1; i < points.length; i++) {
+                        ctx.lineTo(transformX(points[i][0]), transformY(points[i][1]));
+                    }
+                    
+                    if (fill) {
+                        ctx.closePath();
+                        ctx.fillStyle = color;
+                        ctx.fill();
+                    } else {
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = linewidth;
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+                        ctx.stroke();
+                    }
+                }
+                
+                currentCurveIndex++;
+                updateMathInfoForHeartMuggu(currentCurveIndex, curves.length, 
+                    currentCurveIndex < curves.length ? curves[currentCurveIndex]?.name : 'Complete!');
+                
+                // Speed control - draw multiple curves per frame for faster animation
+                const speed = parseInt(document.getElementById('animationSpeed').value);
+                const delay = Math.max(10, 100 - speed * 5);
+                
+                setTimeout(() => {
+                    animationId = requestAnimationFrame(animate);
+                }, delay);
+            }
+            
+            animate();
+        }
+        
+        function initStepByStepModeHeartMuggu(curves, title) {
+            const canvas = document.getElementById('kolamCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            const displayArea = document.querySelector('.display-area');
+            const size = Math.min(displayArea.clientWidth - 60, 600);
+            canvas.width = size;
+            canvas.height = size;
+            canvas.style.display = 'block';
+            
+            // Clear canvas with black background
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Store curves as step segments (each curve = one step for heart muggu)
+            stepSegments = curves.map((curve, index) => ({
+                ...curve,
+                curveIndex: index,
+                totalCurves: curves.length
+            }));
+            
+            // Store initial state
+            drawnSteps = [canvas.toDataURL()];
+            currentStepIndex = 0;
+            
+            currentPatternType = 'heart_muggu';
+            
+            // Update UI
+            updateStepControlsHeartMuggu();
+            updateMathInfoForHeartMuggu(0, curves.length, 'Ready to draw');
+            
+            document.getElementById('mathInfo').classList.add('visible');
+        }
+        
+        function updateStepControlsHeartMuggu() {
+            const prevBtn = document.getElementById('prevStepBtn');
+            const nextBtn = document.getElementById('nextStepBtn');
+            
+            prevBtn.disabled = currentStepIndex <= 0;
+            nextBtn.disabled = currentStepIndex >= stepSegments.length;
+            
+            const totalSteps = stepSegments.length;
+            document.getElementById('stepProgress').textContent = 
+                `Progress: Step ${currentStepIndex} / ${totalSteps}`;
+        }
+        
+        function updateMathInfoForHeartMuggu(stepIndex, totalSteps, curveName) {
+            const mathInfo = mathDescriptions['heart_muggu'];
+            if (!mathInfo) return;
+            
+            const isComplete = stepIndex >= totalSteps;
+            
+            document.getElementById('stepNumber').textContent = 
+                isComplete ? 'Drawing Complete!' : `Drawing: ${curveName}`;
+            document.getElementById('mathFormula').textContent = mathInfo.formula;
+            document.getElementById('mathDescription').textContent = mathInfo.description;
+            document.getElementById('stepProgress').textContent = 
+                isComplete 
+                    ? `✨ All ${totalSteps} elements drawn!` 
+                    : `Progress: ${stepIndex} / ${totalSteps} (${Math.round((stepIndex / totalSteps) * 100)}%)`;
+        }
+
+        // Override next/prev step for heart muggu when in step mode
+        const originalNextStep = nextStep;
+        nextStep = function() {
+            if (currentPatternType === 'heart_muggu' && stepSegments.length > 0 && stepSegments[0].fill !== undefined) {
+                nextStepHeartMuggu();
+            } else {
+                originalNextStep();
+            }
+        };
+        
+        const originalPrevStep = prevStep;
+        prevStep = function() {
+            if (currentPatternType === 'heart_muggu' && stepSegments.length > 0 && stepSegments[0].fill !== undefined) {
+                prevStepHeartMuggu();
+            } else {
+                originalPrevStep();
+            }
+        };
+        
+        function nextStepHeartMuggu() {
+            if (currentStepIndex >= stepSegments.length) return;
+            
+            const canvas = document.getElementById('kolamCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Coordinate transformation
+            const scale = canvas.width / 24;
+            const offsetX = canvas.width / 2;
+            const offsetY = canvas.height / 2;
+            
+            function transformX(x) { return x * scale + offsetX; }
+            function transformY(y) { return -y * scale + offsetY; }
+            
+            const curve = stepSegments[currentStepIndex];
+            const points = curve.points;
+            const color = curve.color;
+            const fill = curve.fill;
+            const linewidth = curve.linewidth || 2;
+            
+            ctx.beginPath();
+            
+            if (points.length > 0) {
+                ctx.moveTo(transformX(points[0][0]), transformY(points[0][1]));
+                for (let i = 1; i < points.length; i++) {
+                    ctx.lineTo(transformX(points[i][0]), transformY(points[i][1]));
+                }
+                
+                if (fill) {
+                    ctx.closePath();
+                    ctx.fillStyle = color;
+                    ctx.fill();
+                } else {
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = linewidth;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.stroke();
+                }
+            }
+            
+            currentStepIndex++;
+            
+            // Store state
+            drawnSteps.push(canvas.toDataURL());
+            
+            updateStepControlsHeartMuggu();
+            updateMathInfoForHeartMuggu(currentStepIndex, stepSegments.length, 
+                currentStepIndex < stepSegments.length ? stepSegments[currentStepIndex]?.name : 'Complete!');
+            
+            // Check if complete
+            if (currentStepIndex >= stepSegments.length) {
+                document.getElementById('downloadBtn').style.display = 'block';
+                currentImageData = canvas.toDataURL('image/png').split(',')[1];
+            }
+        }
+        
+        function prevStepHeartMuggu() {
+            if (currentStepIndex <= 0) return;
+            
+            currentStepIndex--;
+            
+            // Restore previous state
+            const canvas = document.getElementById('kolamCanvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            img.onload = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+            };
+            img.src = drawnSteps[currentStepIndex];
+            
+            // Remove last state
+            drawnSteps.pop();
+            
+            updateStepControlsHeartMuggu();
+            updateMathInfoForHeartMuggu(currentStepIndex, stepSegments.length, 
+                currentStepIndex < stepSegments.length ? stepSegments[currentStepIndex]?.name : 'Ready');
+            
+            // Hide download button if not complete
+            document.getElementById('downloadBtn').style.display = 'none';
+        }
+        // ===== END HEART MUGGU FUNCTIONS =====
+
+        async function loadPreset(presetName) {
+            // Stop any ongoing animation
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            isAnimating = false;
+            
+            try {
+                const response = await fetch(`${API_BASE}/preset/${presetName}`);
+                const preset = await response.json();
+                
+                if (preset.error) {
+                    alert('Preset not found');
+                    return;
+                }
+                
+                // Set pattern type
+                const patternType = preset.pattern_type;
+                
+                // Find category
+                let category = '';
+                for (const [cat, patterns] of Object.entries(availablePatterns)) {
+                    if (patterns.includes(patternType)) {
+                        category = cat;
+                        break;
+                    }
+                }
+                
+                if (category) {
+                    document.getElementById('patternCategory').value = category;
+                    onCategoryChange();
+                    
+                    setTimeout(() => {
+                        document.getElementById('patternType').value = patternType;
+                        onPatternTypeChange();
+                        
+                        // Set parameters
+                        setTimeout(() => {
+                            for (const [key, value] of Object.entries(preset.parameters)) {
+                                const input = document.getElementById(`param-${key}`);
+                                if (input) {
+                                    if (input.type === 'checkbox') {
+                                        input.checked = value;
+                                    } else {
+                                        input.value = value;
+                                    }
+                                }
+                            }
+                            
+                            // Set palette
+                            if (preset.palette) {
+                                document.getElementById('colorPalette').value = preset.palette;
+                                updatePalettePreview();
+                            }
+                            
+                            // Auto-generate
+                            generatePattern();
+                        }, 100);
+                    }, 100);
+                }
+            } catch (error) {
+                console.error('Error loading preset:', error);
+                alert('Failed to load preset');
+            }
+        }
+
+        function downloadPattern() {
+            if (!currentImageData) {
+                alert('No pattern to download');
+                return;
+            }
+            
+            const link = document.createElement('a');
+            link.href = `data:image/png;base64,${currentImageData}`;
+            link.download = `kolam_pattern_${Date.now()}.png`;
+            link.click();
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

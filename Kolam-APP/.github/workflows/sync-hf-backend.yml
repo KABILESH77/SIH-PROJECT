@@ -1,0 +1,28 @@
+name: Sync to HuggingFace Spaces
+
+on:
+  push:
+    branches:
+      - dev
+    paths:
+      - 'hf-kolam-backend/**'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to HuggingFace
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          cd hf-kolam-backend
+          git init -b main
+          git config user.email "github-actions@github.com"
+          git config user.name "GitHub Actions"
+          git add .
+          git commit -m "Sync from GitHub: ${{ github.sha }}"
+          git push --force https://nareshlab:$HF_TOKEN@huggingface.co/spaces/nareshlab/kolam-backend main

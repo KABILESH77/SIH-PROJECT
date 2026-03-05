@@ -1,0 +1,376 @@
+/* MandalaArtPage.css - Mandala Kolam Generator Styles */
+/* Styled to match Aipan Kolam Generator UI */
+
+/* CSS Variables - Aipan Theme */
+:root {
+  --mandala-primary: #8B0000;
+  --mandala-deep-red: #6B0F1A;
+  --mandala-white: #FFFEF0;
+  --mandala-cream: #FFF8DC;
+  --mandala-secondary: #DAA520;
+  --mandala-bg-dark: #1a1a1a;
+  --mandala-bg-light: #2d2d2d;
+  --mandala-text-light: #f0f0f0;
+  --mandala-text-muted: #b0b0b0;
+  --mandala-border: #404040;
+}
+
+/* Full black background wrapper to hide video */
+.mandala-page-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #1a1a1a;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Bar */
+.mandala-header {
+  background: linear-gradient(90deg, #6B0F1A 0%, #8B0000 100%);
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-bottom: 3px solid var(--mandala-secondary);
+  flex-shrink: 0;
+  z-index: 12;
+}
+
+.mandala-header-content h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem 0;
+  color: var(--mandala-white);
+}
+
+.mandala-header-content p {
+  font-size: 0.9rem;
+  color: var(--mandala-cream);
+  opacity: 0.9;
+  margin: 0;
+}
+
+.mandala-app {
+  display: flex;
+  flex: 1;
+  font-family: 'Poppins', Inter, 'Segoe UI', Arial, sans-serif;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  position: relative;
+  z-index: 11;
+  overflow: hidden;
+}
+
+.mandala-app * {
+  box-sizing: border-box;
+}
+
+.mandala-controls {
+  width: 320px;
+  background: var(--mandala-bg-light);
+  color: var(--mandala-text-light);
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex-shrink: 0;
+  border-right: 1px solid var(--mandala-border);
+}
+
+.mandala-controls h2 {
+  margin: 4px 0 12px;
+  color: var(--mandala-secondary);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.mandala-controls h3 {
+  margin: 16px 0 8px;
+  color: var(--mandala-cream);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-bottom: 2px solid var(--mandala-primary);
+  padding-bottom: 6px;
+}
+
+.mandala-controls label {
+  display: block;
+  margin: 8px 0;
+  font-size: 0.85rem;
+  color: var(--mandala-text-muted);
+}
+
+.mandala-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--mandala-secondary);
+}
+
+.mandala-controls input[type="number"],
+.mandala-controls input[type="text"] {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--mandala-border);
+  background: #ffffff;
+  color: #000000;
+  border-radius: 5px;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.mandala-controls input[type="number"]:focus,
+.mandala-controls input[type="text"]:focus {
+  outline: none;
+  border-color: var(--mandala-secondary);
+  box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.2);
+}
+
+.mandala-controls input[type="color"] {
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.mandala-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mandala-buttons button {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(90deg, var(--mandala-primary) 0%, #8B0000 100%);
+  color: var(--mandala-white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(139, 0, 0, 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mandala-buttons button:hover {
+  background: linear-gradient(90deg, var(--mandala-deep-red) 0%, var(--mandala-primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(139, 0, 0, 0.5);
+}
+
+.mandala-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mandala-presets button {
+  padding: 0.7rem 0.5rem;
+  background: var(--mandala-bg-dark);
+  color: var(--mandala-secondary);
+  border: 2px solid var(--mandala-secondary);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mandala-presets button:hover {
+  background: var(--mandala-secondary);
+  color: var(--mandala-bg-dark);
+}
+
+.mandala-preset-math {
+  background: var(--mandala-bg-dark);
+  border: 1px solid var(--mandala-border);
+  padding: 1rem;
+  margin-top: 10px;
+  color: var(--mandala-text-light);
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+.mandala-preset-math h4 {
+  margin: 0 0 6px;
+  color: var(--mandala-secondary);
+  font-size: 0.95rem;
+}
+
+.mandala-preset-math strong {
+  color: var(--mandala-secondary);
+}
+
+.mandala-canvas-wrap {
+  flex: 1;
+  background: var(--mandala-bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  min-width: 0;
+}
+
+.mandala-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.mandala-right-panel {
+  width: 380px;
+  background: var(--mandala-bg-light);
+  color: var(--mandala-text-light);
+  padding: 1.5rem;
+  overflow-y: auto;
+  border-left: 1px solid var(--mandala-border);
+  flex-shrink: 0;
+}
+
+.mandala-right-panel h3 {
+  margin: 0 0 12px;
+  color: var(--mandala-secondary);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.mandala-math-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.mandala-math-table th {
+  background: var(--mandala-bg-dark);
+  color: var(--mandala-secondary);
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--mandala-border);
+  font-weight: 600;
+}
+
+.mandala-math-table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--mandala-border);
+  color: var(--mandala-text-light);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.mandala-math-table code {
+  background: var(--mandala-bg-dark);
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  color: #90EE90;
+  font-family: 'Courier New', monospace;
+  border-left: 3px solid var(--mandala-secondary);
+}
+
+.mandala-credits {
+  font-size: 0.75rem;
+  color: var(--mandala-text-muted);
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .mandala-right-panel {
+    width: 340px;
+  }
+  
+  .mandala-controls {
+    width: 280px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .mandala-right-panel {
+    width: 300px;
+  }
+  
+  .mandala-controls {
+    width: 260px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mandala-app {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .mandala-controls {
+    width: 100%;
+    order: 2;
+    max-height: 400px;
+    border-right: none;
+  }
+  
+  .mandala-canvas-wrap {
+    order: 1;
+    min-height: 60vh;
+    width: 100%;
+  }
+  
+  .mandala-right-panel {
+    width: 100%;
+    order: 3;
+    max-height: 300px;
+    border-left: none;
+    border-top: 1px solid var(--mandala-border);
+  }
+}
+
+/* Field descriptions */
+.mandala-field-desc {
+  display: block;
+  color: var(--mandala-text-muted);
+  font-size: 0.75rem;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.mandala-field-max {
+  color: var(--mandala-text-muted);
+  font-size: 0.75rem;
+  margin-left: 8px;
+}
+
+/* Scrollbar styling for dark theme */
+.mandala-controls::-webkit-scrollbar,
+.mandala-right-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.mandala-controls::-webkit-scrollbar-track,
+.mandala-right-panel::-webkit-scrollbar-track {
+  background: var(--mandala-bg-dark);
+}
+
+.mandala-controls::-webkit-scrollbar-thumb,
+.mandala-right-panel::-webkit-scrollbar-thumb {
+  background: var(--mandala-border);
+  border-radius: 4px;
+}
+
+.mandala-controls::-webkit-scrollbar-thumb:hover,
+.mandala-right-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--mandala-secondary);
+}

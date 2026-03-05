@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chowkpurana Rangoli Generator</title>
+    <style>
+      body { font-family: Arial, sans-serif; background:#fafafa; color:#222; padding:20px }
+      .container { max-width:1600px; margin:0 auto; background:white; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08) }
+      .main-content { display:flex; gap:20px; align-items:flex-start }
+      .form-section { flex:1; min-width:400px }
+      .canvas-section { flex:1; position:sticky; top:20px }
+      .sidebar { width:320px; background:#f8f9fa; padding:20px; border-radius:8px; border:1px solid #e0e0e0; position:sticky; top:20px; max-height:calc(100vh - 40px); overflow-y:auto }
+      .sidebar h3 { margin-top:0; color:#1976D2; border-bottom:2px solid #1976D2; padding-bottom:8px }
+      .math-info { margin-bottom:15px }
+      .math-info h4 { margin:10px 0 5px 0; color:#333; font-size:14px }
+      .math-formula { background:#fff; padding:10px; border-radius:4px; border-left:3px solid #1976D2; margin:5px 0; font-family:'Courier New', monospace; font-size:12px; color:#555 }
+      .math-value { color:#1976D2; font-weight:bold }
+      .step-math { background:#fff3cd; padding:10px; border-radius:4px; border-left:3px solid #ffc107; margin-top:10px }
+      .step-math h4 { color:#856404; margin-top:0 }
+      code { background:#f5f5f5; padding:2px 4px; border-radius:2px; font-size:11px }
+      label { display:block; margin-top:10px; font-weight:600 }
+      .row { display:flex; gap:12px }
+      .col { flex:1 }
+      input[type=text], input[type=number], select { width:100%; padding:8px; border:1px solid #ddd; border-radius:4px }
+      .actions { margin-top:16px }
+      button { padding:10px 16px; border:none; background:#1976D2; color:white; border-radius:6px; cursor:pointer }
+      button:disabled { background:#ccc; cursor:not-allowed }
+      small { color:#666 }
+      #canvas { border:2px solid #ddd; border-radius:4px; display:block; max-width:100%; background:#1a0a0a }
+      .canvas-container { text-align:center }
+      #status { margin-top:10px; font-size:14px; color:#666 }
+      #progress { margin-top:5px; height:4px; background:#f0f0f0; border-radius:2px; overflow:hidden }
+      #progressBar { height:100%; background:#1976D2; width:0%; transition:width 0.3s }
+      .controls { margin-top:15px; display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+      .controls button { padding:8px 14px; font-size:14px }
+      .speed-control { display:flex; align-items:center; gap:8px }
+      .speed-control label { margin:0; font-weight:normal; font-size:14px }
+      .speed-control input[type=range] { width:150px }
+      .step-controls { display:none }
+      .step-controls.active { display:flex }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Chowkpurana Rangoli Generator</h1>
+      <p>Fill the form and click <strong>Generate</strong> to watch the kolam draw in realtime step by step!</p>
+
+      <div class="main-content">
+        <div class="form-section">
+      <form id="generateForm">
+        <div class="row">
+          <div class="col">
+            <label>Canvas Size (inches)</label>
+            <select name="size">
+              <option value="8">8</option>
+              <option value="12" selected>12</option>
+              <option value="16">16</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>Symmetry</label>
+            <select name="symmetry">
+              <option value="4">4</option>
+              <option value="6">6</option>
+              <option value="8" selected>8</option>
+              <option value="12">12</option>
+              <option value="16">16</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>Layers</label>
+            <input type="number" name="layers" value="5" min="3" max="10" />
+          </div>
+        </div>
+
+        <label>Color Scheme</label>
+        <select name="color_scheme">
+          {% for s in color_schemes %}
+          <option value="{{ s }}">{{ s }}</option>
+          {% endfor %}
+        </select>
+
+        <div class="row">
+          <div class="col">
+            <label>Dot Grid</label>
+            <select name="dot_grid_type">
+              {% for g in dot_grids %}
+              <option value="{{ g }}">{{ g }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col">
+            <label>Dot Count</label>
+            <input type="number" name="dot_count" value="150" min="50" max="500" />
+          </div>
+          <div class="col">
+            <label>Seed (optional)</label>
+            <input type="text" name="seed" placeholder="numeric seed or leave empty" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Output filename (optional)</label>
+            <input type="text" name="output_name" placeholder="my_rangoli (no extension)" />
+          </div>
+          <div class="col">
+            <label>DPI (image resolution)</label>
+            <input type="number" name="dpi" value="300" min="72" max="1200" />
+          </div>
+          <div class="col">
+            <label>Quick preview</label>
+            <input type="checkbox" name="preview" /> <small>Faster, lower-detail render</small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Central Pattern</label>
+            <select name="central_pattern">
+              {% for p in central_patterns %}
+              <option value="{{ p }}">{{ p }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col">
+            <label>Central Petals</label>
+            <input type="number" name="central_petals" value="8" min="4" max="32" />
+          </div>
+          <div class="col">
+            <label>Include Diyas</label>
+            <input type="checkbox" name="include_diyas" checked />
+          </div>
+        </div>
+
+        <label>L-System (vine/decorations)</label>
+        <div class="row">
+          <div class="col">
+            <select name="l_system_pattern">
+              {% for l in l_system_presets %}
+              <option value="{{ l }}">{{ l }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col">
+            <label>Iterations</label>
+            <input type="number" name="l_system_iterations" value="4" min="1" max="6" />
+          </div>
+          <div class="col">
+            <label>Border Pattern</label>
+            <select name="border_pattern">
+              {% for l in l_system_presets %}
+              <option value="{{ l }}">{{ l }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <label>Border Iterations</label>
+        <input type="number" name="border_iterations" value="3" min="1" max="6" />
+
+        <label style="margin-top:12px"><input type="checkbox" name="include_swastika" /> Include central swastika (optional)</label>
+
+        <div class="actions">
+          <button type="submit" id="generateBtn">Generate</button>
+          <label style="margin-left:15px; font-weight:normal">
+            <input type="checkbox" id="stepByStepMode" /> Step-by-step mode
+          </label>
+        </div>
+        
+        <div class="speed-control" id="speedControl">
+          <label>Animation Speed:</label>
+          <input type="range" id="speedSlider" min="0.01" max="5" step="0.01" value="0.3">
+          <span id="speedValue">0.30x</span>
+        </div>
+      </form>
+        </div>
+        
+        <div class="canvas-section">
+          <div class="canvas-container">
+            <canvas id="canvas" width="800" height="800"></canvas>
+            <div id="status">Ready to generate</div>
+            <div id="progress"><div id="progressBar"></div></div>
+            <div class="controls">
+              <div class="step-controls" id="stepControls">
+                <button id="prevStepBtn" disabled>◀ Previous Step</button>
+                <button id="nextStepBtn" disabled>Next Step ▶</button>
+                <span id="stepCounter" style="margin:0 10px">Step 0 / 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="sidebar" id="mathSidebar">
+          <h3>Mathematical Approach</h3>
+          <div id="mathContent">
+            <div class="math-info">
+              <p style="color:#666; font-size:13px">Mathematical details will appear here during generation...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <hr style="margin:20px 0" />
+        <h3>Legend — dropdowns & options</h3>
+        <div style="font-size:14px; line-height:1.5; color:#333">
+          <strong>Canvas Size:</strong> physical canvas size in inches (affects image DPI and figure size).<br/>
+          <strong>Symmetry:</strong> number of rotational folds (4, 6, 8, 12, 16) — higher values create more repeated sectors.<br/>
+          <strong>Layers:</strong> nested square layers in the chowk (more layers = stronger concentric structure).<br/>
+          <strong>Color Scheme:</strong> palette used for primary/secondary/accent/background colors (e.g. <em>traditional</em>, <em>diwali</em>, <em>holi</em>, <em>modern</em>).<br/>
+          <strong>Dot Grid:</strong> placement pattern of foundational dots:
+            <em>fibonacci</em> (golden-spiral style), <em>square</em>, <em>triangular</em> (hexagonal), <em>circular</em> (concentric rings).<br/>
+          <strong>Dot Count:</strong> total number of dots for the dot-grid (affects density).
+          <br/>
+          <strong>Central Pattern:</strong> mathematical curve used at the center:
+            <em>rose</em> (petaled mandala), <em>maurer</em> (decorative rose), <em>epicycloid</em>, <em>spirograph</em>, <em>lissajous</em>, <em>superellipse</em>.
+          <br/>
+          <strong>L-System:</strong> pattern used for vine/creeper decorations (presets like <em>vine</em>, <em>kolam_square</em>, <em>lotus_fractal</em>, etc.).
+          <strong>Iterations:</strong> complexity of the L-system (higher = more detail).<br/>
+          <strong>Border Pattern / Iterations:</strong> L-system used to draw the outer border and its complexity.
+          <br/>
+          <strong>Include Diyas:</strong> toggle small decorative oil lamps at the corners.
+          <strong>Include Swastika:</strong> optional central sacred motif (traditional; use per your preference).
+          <br/>
+          <small>Tip: change <em>Symmetry</em> and <em>Iterations</em> for radically different styles — use <em>Seed</em> for reproducible results.</small>
+        </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const form = document.getElementById('generateForm');
+      const generateBtn = document.getElementById('generateBtn');
+      const status = document.getElementById('status');
+      const progressBar = document.getElementById('progressBar');
+      
+      let currentPalette = null;
+      let xlim = [-1.15, 1.15];
+      let ylim = [-1.15, 1.15];
+      
+      // Coordinate transformation functions
+      function worldToCanvas(x, y) {
+        const width = canvas.width;
+        const height = canvas.height;
+        const xRange = xlim[1] - xlim[0];
+        const yRange = ylim[1] - ylim[0];
+        const scale = Math.min(width / xRange, height / yRange);
+        const centerX = width / 2;
+        const centerY = height / 2;
+        return {
+          x: centerX + (x - (xlim[0] + xlim[1]) / 2) * scale,
+          y: centerY - (y - (ylim[0] + ylim[1]) / 2) * scale  // Flip Y axis
+        };
+      }
+      
+      function hexToRgba(hex, alpha = 1) {
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+      
+      function clearCanvas(backgroundColor) {
+        ctx.fillStyle = backgroundColor || '#1a0a0a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      
+      // Drawing functions
+      function drawDot(x, y, color, size, alpha) {
+        const pos = worldToCanvas(x, y);
+        const scale = Math.min(canvas.width / (xlim[1] - xlim[0]), canvas.height / (ylim[1] - ylim[0]));
+        const radius = (size / 100) * scale;  // Scale from world units to canvas pixels
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, Math.max(1, radius), 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(color, alpha || 1);
+        ctx.fill();
+      }
+      
+      function drawCircle(center, radius, color, fill, lineWidth, strokeColor) {
+        const pos = worldToCanvas(center[0], center[1]);
+        const scale = Math.min(canvas.width / (xlim[1] - xlim[0]), canvas.height / (ylim[1] - ylim[0]));
+        const r = radius * scale;
+        
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+        
+        if (fill) {
+          ctx.fillStyle = hexToRgba(color, 1);
+          ctx.fill();
+        }
+        
+        if (strokeColor && lineWidth) {
+          ctx.strokeStyle = hexToRgba(strokeColor, 1);
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+      }
+      
+      function drawLine(from, to, color, lineWidth) {
+        const fromPos = worldToCanvas(from[0], from[1]);
+        const toPos = worldToCanvas(to[0], to[1]);
+        
+        ctx.beginPath();
+        ctx.moveTo(fromPos.x, fromPos.y);
+        ctx.lineTo(toPos.x, toPos.y);
+        ctx.strokeStyle = hexToRgba(color, 1);
+        ctx.lineWidth = lineWidth || 1;
+        ctx.stroke();
+      }
+      
+      function drawPolyline(points, color, lineWidth, alpha) {
+        if (points.length < 2) return;
+        
+        ctx.beginPath();
+        const start = worldToCanvas(points[0][0], points[0][1]);
+        ctx.moveTo(start.x, start.y);
+        
+        for (let i = 1; i < points.length; i++) {
+          const pos = worldToCanvas(points[i][0], points[i][1]);
+          ctx.lineTo(pos.x, pos.y);
+        }
+        
+        ctx.strokeStyle = hexToRgba(color, alpha || 1);
+        ctx.lineWidth = lineWidth || 1;
+        ctx.stroke();
+      }
+      
+      function drawPolygon(points, fillColor, strokeColor, lineWidth, alpha) {
+        if (points.length < 3) return;
+        
+        ctx.beginPath();
+        const start = worldToCanvas(points[0][0], points[0][1]);
+        ctx.moveTo(start.x, start.y);
+        
+        for (let i = 1; i < points.length; i++) {
+          const pos = worldToCanvas(points[i][0], points[i][1]);
+          ctx.lineTo(pos.x, pos.y);
+        }
+        ctx.closePath();
+        
+        if (fillColor) {
+          ctx.fillStyle = hexToRgba(fillColor, alpha || 1);
+          ctx.fill();
+        }
+        
+        if (strokeColor && lineWidth) {
+          ctx.strokeStyle = hexToRgba(strokeColor, 1);
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+      }
+      
+      function drawEllipse(center, width, height, fillColor, strokeColor, lineWidth) {
+        const pos = worldToCanvas(center[0], center[1]);
+        const scale = Math.min(canvas.width / (xlim[1] - xlim[0]), canvas.height / (ylim[1] - ylim[0]));
+        const w = width * scale;
+        const h = height * scale;
+        
+        ctx.beginPath();
+        ctx.ellipse(pos.x, pos.y, w / 2, h / 2, 0, 0, Math.PI * 2);
+        
+        if (fillColor) {
+          ctx.fillStyle = hexToRgba(fillColor, 1);
+          ctx.fill();
+        }
+        
+        if (strokeColor && lineWidth) {
+          ctx.strokeStyle = hexToRgba(strokeColor, 1);
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+      }
+      
+      // State management
+      let eventSource = null;
+      let allCommands = [];  // Store all commands for step-by-step navigation
+      let stepGroups = [];   // Store grouped commands for each step
+      let currentStep = -1;  // Current step index
+      let isStepByStepMode = false;
+      let animationSpeed = 0.3;  // Default to slower speed
+      let isStreamingComplete = false;
+      let currentStepCommands = [];  // Temporary storage for building current step group
+      let inCentralPatternGroup = false;  // Track if we're in central pattern to group it
+      let currentMathInfo = null;  // Store current mathematical information
+      let stepMathInfo = [];  // Store math info for each step
+      let totalNodes = 0;  // Cumulative node count
+      let totalEdges = 0;  // Cumulative edge count
+      
+      // UI elements
+      const stepByStepCheckbox = document.getElementById('stepByStepMode');
+      const speedSlider = document.getElementById('speedSlider');
+      const speedValue = document.getElementById('speedValue');
+      const speedControl = document.getElementById('speedControl');
+      const stepControls = document.getElementById('stepControls');
+      const prevStepBtn = document.getElementById('prevStepBtn');
+      const nextStepBtn = document.getElementById('nextStepBtn');
+      const stepCounter = document.getElementById('stepCounter');
+      
+      // Speed control
+      speedSlider.addEventListener('input', (e) => {
+        animationSpeed = parseFloat(e.target.value);
+        // Format to show 2 decimal places for very slow speeds
+        speedValue.textContent = animationSpeed.toFixed(2) + 'x';
+      });
+      
+      // Step-by-step mode toggle
+      stepByStepCheckbox.addEventListener('change', (e) => {
+        isStepByStepMode = e.target.checked;
+        speedControl.style.display = isStepByStepMode ? 'none' : 'flex';
+        stepControls.classList.toggle('active', isStepByStepMode);
+        
+        if (isStepByStepMode && allCommands.length > 0) {
+          // Re-render current step when switching to step mode
+          renderStep(currentStep);
+          updateStepControls();
+        }
+      });
+      
+      // Step navigation
+      prevStepBtn.addEventListener('click', () => {
+        if (currentStep >= 0) {
+          currentStep--;
+          renderStep(currentStep);
+          updateStepControls();
+        }
+      });
+      
+      nextStepBtn.addEventListener('click', () => {
+        const totalSteps = stepGroups.length;
+        if (currentStep < totalSteps - 1 || !isStreamingComplete) {
+          currentStep++;
+          renderStep(currentStep);
+          updateStepControls();
+        }
+      });
+      
+      function updateStepControls() {
+        if (isStepByStepMode) {
+          const totalSteps = stepGroups.length;
+          prevStepBtn.disabled = currentStep < 0;
+          nextStepBtn.disabled = (currentStep >= totalSteps - 1) && isStreamingComplete;
+          
+          // Step display: step -1 shows as "Step 0 / X"
+          const displayStep = currentStep + 1;
+          stepCounter.textContent = `Step ${displayStep} / ${Math.max(1, totalSteps)}`;
+          
+          // Update status
+          if (currentStep < 0) {
+            status.textContent = 'Canvas initialized. Click "Next Step" to begin drawing.';
+          } else if (currentStep >= 0 && currentStep < stepGroups.length) {
+            const layerCmd = stepGroups[currentStep].find(cmd => cmd.type === 'layer');
+            if (layerCmd) {
+              status.textContent = `Step ${displayStep}: ${layerCmd.name}`;
+            }
+          }
+        }
+      }
+      
+      function renderStep(stepIndex) {
+        // Step -1: Only init
+        // Step 0+: Each step group
+        
+        // Re-render from beginning up to current step
+        const initCmd = allCommands.find(cmd => cmd.type === 'init');
+        if (initCmd) {
+          currentPalette = initCmd.palette;
+          xlim = initCmd.xlim;
+          ylim = initCmd.ylim;
+          clearCanvas(initCmd.background);
+          
+          // Display init math info
+          if (initCmd.math) {
+            displayMathInfo(initCmd.math);
+          }
+        }
+        
+        // Render all step groups up to current step
+        for (let i = 0; i <= stepIndex && i < stepGroups.length; i++) {
+          // Find layer command in this step group for math info
+          const layerCmd = stepGroups[i].find(cmd => cmd.type === 'layer' && cmd.math);
+          if (layerCmd && layerCmd.math) {
+            displayMathInfo(layerCmd.math);
+          }
+          
+          // Execute all commands in this step
+          for (const cmd of stepGroups[i]) {
+            executeCommand(cmd, false);
+          }
+        }
+        
+        // Update progress
+        if (stepGroups.length > 0) {
+          progressBar.style.width = `${((stepIndex + 1) / stepGroups.length) * 100}%`;
+        }
+      }
+      
+      function displayMathInfo(mathInfo) {
+        const mathContent = document.getElementById('mathContent');
+        if (!mathInfo || !mathContent) {
+          console.log('Math info missing or content not found', mathInfo, mathContent);
+          return;
+        }
+        
+        console.log('Displaying math info:', mathInfo);
+        
+        let html = `<div class="math-info">`;
+        html += `<h4 style="color:#1976D2; margin-bottom:10px">${mathInfo.title || 'Mathematical Information'}</h4>`;
+        
+        if (mathInfo.description) {
+          html += `<p style="color:#666; font-size:12px; margin:5px 0; font-weight:bold">${mathInfo.description}</p>`;
+        }
+        
+        // Show nodes and edges if available
+        // COMMENTED OUT - Graph Structure section
+        /*
+        if (mathInfo.nodes !== undefined || mathInfo.edges !== undefined) {
+          html += `<div style="background:#e3f2fd; padding:10px; border-radius:4px; margin:8px 0; border-left:3px solid #2196F3">`;
+          html += `<strong style="color:#1976D2">Graph Structure:</strong><br/>`;
+          if (mathInfo.nodes !== undefined) {
+            html += `• Nodes (Vertices): <span class="math-value">${mathInfo.nodes.toLocaleString()}</span><br/>`;
+          }
+          if (mathInfo.edges !== undefined) {
+            html += `• Edges (Connections): <span class="math-value">${mathInfo.edges.toLocaleString()}</span><br/>`;
+          }
+          if (mathInfo.nodes !== undefined && mathInfo.edges !== undefined) {
+            const density = (mathInfo.edges / mathInfo.nodes).toFixed(2);
+            html += `• Edge Density: <span class="math-value">${density}</span> edges/node`;
+          }
+          html += `</div>`;
+        }
+        */
+        
+        if (mathInfo.approach) {
+          html += `<div style="background:#f3e5f5; padding:10px; border-radius:4px; margin:10px 0; border-left:3px solid #9c27b0">`;
+          html += `<strong style="color:#7b1fa2">Mathematical Approach:</strong><br/>`;
+          html += `<span style="color:#555">${mathInfo.approach}</span>`;
+          html += `</div>`;
+        }
+        
+        if (mathInfo.equations && mathInfo.equations.length > 0) {
+          html += `<div class="math-formula" style="margin-top:10px; padding:12px; background:#fff; border:1px solid #ddd; border-radius:4px">`;
+          html += `<strong style="color:#1976D2; display:block; margin-bottom:10px; font-size:13px">Formulas & Equations:</strong>`;
+          mathInfo.equations.forEach(eq => {
+            // Render equations - they may contain HTML
+            html += `<div style="margin:8px 0; line-height:1.6; font-family:'Courier New', monospace; font-size:11px; color:#333">${eq}</div>`;
+          });
+          html += `</div>`;
+        }
+        
+        // Show cumulative totals if available
+        // COMMENTED OUT - Cumulative Totals section
+        /*
+        if (totalNodes > 0 || totalEdges > 0) {
+          html += `<div style="background:#fff3cd; padding:10px; border-radius:4px; margin:10px 0; border-left:3px solid #ffc107">`;
+          html += `<strong style="color:#856404; display:block; margin-bottom:5px">Cumulative Totals (All Steps):</strong>`;
+          html += `Total Nodes: <span class="math-value">${totalNodes.toLocaleString()}</span><br/>`;
+          html += `Total Edges: <span class="math-value">${totalEdges.toLocaleString()}</span>`;
+          html += `</div>`;
+        }
+        */
+        
+        html += `</div>`;
+        
+        mathContent.innerHTML = html;
+        currentMathInfo = mathInfo;
+        
+        // Force scroll to top of sidebar
+        const sidebar = document.getElementById('mathSidebar');
+        if (sidebar) {
+          sidebar.scrollTop = 0;
+        }
+      }
+      
+      function updateCumulativeMathDisplay() {
+        // Update display with current totals if we have math info
+        if (currentMathInfo) {
+          displayMathInfo(currentMathInfo);
+        }
+      }
+      
+      function clearMathInfo() {
+        const mathContent = document.getElementById('mathContent');
+        if (mathContent) {
+          mathContent.innerHTML = '<div class="math-info"><p style="color:#666; font-size:13px">Mathematical details will appear here during generation...</p></div>';
+        }
+        currentMathInfo = null;
+      }
+      
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (eventSource) {
+          eventSource.close();
+        }
+        
+        // Clear previous state
+        allCommands = [];
+        stepGroups = [];
+        currentStep = -1;
+        currentStepCommands = [];
+        inCentralPatternGroup = false;
+        currentMathInfo = null;
+        stepMathInfo = [];
+        totalNodes = 0;
+        totalEdges = 0;
+        
+        // Clear canvas and math info
+        clearCanvas('#1a0a0a');
+        clearMathInfo();
+        
+        // Disable button
+        generateBtn.disabled = true;
+        generateBtn.textContent = 'Generating...';
+        status.textContent = 'Starting generation...';
+        progressBar.style.width = '0%';
+        
+        // Reset step controls
+        prevStepBtn.disabled = true;
+        nextStepBtn.disabled = true;
+        stepCounter.textContent = 'Step 0 / 0';
+        
+        // Collect form data
+        const formData = new FormData(form);
+        
+        // Check if step-by-step mode is enabled
+        isStepByStepMode = stepByStepCheckbox.checked;
+        
+        // Create event source
+        const params = new URLSearchParams();
+        for (const [key, value] of formData.entries()) {
+          if (value) {
+            params.append(key, value);
+          }
+        }
+        
+        eventSource = new EventSource(`/generate_stream?${params.toString()}`);
+        isStreamingComplete = false;
+        
+        let lastCommandTime = Date.now();
+        
+        eventSource.onmessage = (event) => {
+          try {
+            const command = JSON.parse(event.data);
+            
+            if (command.type === 'init') {
+              // Step 0: Initialization only
+              allCommands.push(command);
+              currentStep = -1; // Start at -1, step 0 will be after first group
+              
+              // Display math info
+              if (command.math) {
+                // Don't add nodes/edges from math info - they'll be counted when actually drawn
+                displayMathInfo(command.math);
+              }
+              
+              if (isStepByStepMode) {
+                executeCommand(command, false);
+                status.textContent = 'Canvas initialized. Click "Next Step" to begin drawing.';
+              } else {
+                executeCommand(command, true);
+              }
+              updateStepControls();
+            } else if (command.type === 'complete') {
+              // Finalize any pending step group
+              if (currentStepCommands.length > 0) {
+                stepGroups.push([...currentStepCommands]);
+                currentStepCommands = [];
+              }
+              
+              isStreamingComplete = true;
+              if (!isStepByStepMode) {
+                status.textContent = '✨ Kolam generation complete!';
+              } else {
+                status.textContent = `Ready for step-by-step navigation (${stepGroups.length} steps)`;
+              }
+              progressBar.style.width = '100%';
+              generateBtn.disabled = false;
+              generateBtn.textContent = 'Generate';
+              updateStepControls();
+              
+              if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+              }
+            } else if (command.type === 'error') {
+              status.textContent = 'Error: ' + command.message;
+              generateBtn.disabled = false;
+              generateBtn.textContent = 'Generate';
+            } else if (command.type === 'layer') {
+              // Check if this is central pattern (to group all its commands)
+              const isCentralPatternLayer = command.name === 'Central Mandala Pattern';
+              
+              if (isCentralPatternLayer) {
+                // Start new central pattern group
+                if (currentStepCommands.length > 0) {
+                  stepGroups.push([...currentStepCommands]);
+                  currentStepCommands = [];
+                }
+                inCentralPatternGroup = true;
+                currentStepCommands.push(command);
+              } else if (inCentralPatternGroup) {
+                // We're still collecting central pattern - this layer (like swastika) comes before center dot
+                // Skip this layer marker for now, we'll handle it after center dot
+                // Just don't add it to the group yet
+              } else {
+                // Normal layer - start new group
+                if (currentStepCommands.length > 0) {
+                  stepGroups.push([...currentStepCommands]);
+                  currentStepCommands = [];
+                }
+                currentStepCommands.push(command);
+              }
+              
+              // Display math info for this layer
+              if (command.math) {
+                // Don't add nodes/edges from math info - they'll be counted when actually drawn
+                // Always display math info immediately
+                displayMathInfo(command.math);
+              }
+              
+              if (!isStepByStepMode) {
+                // Auto mode: execute layer marker with delay
+                const baseDelay = 5000; // milliseconds - base delay per command
+                const delay = Math.max(100, baseDelay / animationSpeed);
+                setTimeout(() => {
+                  executeCommand(command, true);
+                }, delay);
+              }
+            } else {
+              // Drawing command
+              
+              // Check if we should finalize this step group BEFORE adding the command
+              let shouldFinalizeGroup = false;
+              
+              if (inCentralPatternGroup) {
+                // Check if this is the center dot (small circle at origin)
+                const isCenterDot = command.type === 'circle' && command.center && 
+                    Math.abs(command.center[0]) < 0.01 && Math.abs(command.center[1]) < 0.01 &&
+                    command.radius && command.radius <= 0.1;
+                
+                if (isCenterDot) {
+                  // This is the center dot - add it and finalize central pattern group
+                  currentStepCommands.push(command);
+                  shouldFinalizeGroup = true;
+                  inCentralPatternGroup = false;
+                } else {
+                  // Add command to central pattern group (main polygon, inner layers, etc.)
+                  currentStepCommands.push(command);
+                }
+              } else {
+                // For other groups, add command and finalize after
+                currentStepCommands.push(command);
+                shouldFinalizeGroup = true;
+              }
+              
+              if (shouldFinalizeGroup && currentStepCommands.length > 0) {
+                stepGroups.push([...currentStepCommands]);
+                
+                if (!isStepByStepMode) {
+                  // Auto mode: execute all commands in this step with delay
+                  const baseDelay = 5000; // milliseconds - base delay per command
+                  const delayPerCommand = Math.max(100, baseDelay / animationSpeed);
+                  
+                  currentStepCommands.forEach((cmd, index) => {
+                    setTimeout(() => {
+                      executeCommand(cmd, true);
+                    }, index * delayPerCommand);
+                  });
+                }
+                
+                currentStepCommands = [];
+              } else if (!isStepByStepMode) {
+                // Auto mode: execute with speed-controlled delay
+                // animationSpeed: 0.01x (very slow/left) to 5x (fast/right)
+                // delay = baseDelay / animationSpeed
+                // So: 0.01x = 500000ms delay (very slow), 0.3x = 16667ms, 1x = 5000ms, 5x = 1000ms (fast)
+                const baseDelay = 5000; // milliseconds - base delay per command
+                const delay = Math.max(100, baseDelay / animationSpeed);
+                
+                setTimeout(() => {
+                  executeCommand(command, true);
+                  lastCommandTime = Date.now();
+                }, delay);
+              }
+              
+              // Update progress
+              const totalSteps = stepGroups.length + (currentStepCommands.length > 0 ? 1 : 0);
+              progressBar.style.width = `${Math.min(100, (totalSteps / 200) * 100)}%`;
+            }
+            
+            updateStepControls();
+          } catch (err) {
+            console.error('Error parsing command:', err);
+            status.textContent = 'Error: ' + err.message;
+            generateBtn.disabled = false;
+            generateBtn.textContent = 'Generate';
+          }
+        };
+        
+        eventSource.onerror = (error) => {
+          console.error('EventSource error:', error);
+          status.textContent = 'Connection error. Please try again.';
+          generateBtn.disabled = false;
+          generateBtn.textContent = 'Generate';
+          
+          if (autoPlayTimeout) {
+            clearTimeout(autoPlayTimeout);
+            autoPlayTimeout = null;
+          }
+          
+          if (eventSource) {
+            eventSource.close();
+            eventSource = null;
+          }
+        };
+      });
+      
+      function executeCommand(cmd, updateStatus) {
+        switch (cmd.type) {
+          case 'init':
+            currentPalette = cmd.palette;
+            xlim = cmd.xlim;
+            ylim = cmd.ylim;
+            clearCanvas(cmd.background);
+            if (updateStatus) {
+              status.textContent = 'Initialized canvas';
+            }
+            break;
+            
+          case 'layer':
+            if (updateStatus) {
+              status.textContent = `Drawing: ${cmd.name}`;
+            }
+            break;
+            
+          case 'dots':
+            // Count nodes: each dot is a vertex/node
+            const dotsCount = cmd.points.length;
+            totalNodes += dotsCount;
+            
+            for (const point of cmd.points) {
+              drawDot(point[0], point[1], cmd.color, cmd.size || 1.5, cmd.alpha || 0.3);
+            }
+            
+            // Update cumulative display
+            updateCumulativeMathDisplay();
+            break;
+            
+          case 'circle':
+            // Circles don't contribute to graph structure (no discrete nodes/edges)
+            drawCircle(cmd.center, cmd.radius, cmd.color, cmd.fill, cmd.lineWidth, cmd.strokeColor);
+            break;
+            
+          case 'line':
+            // Count edges: each line segment is 1 edge connecting 2 points
+            totalEdges += 1;
+            drawLine(cmd.from, cmd.to, cmd.color, cmd.lineWidth);
+            break;
+            
+          case 'polyline':
+            // Count edges: n points create (n-1) edges
+            if (cmd.points && cmd.points.length > 1) {
+              totalEdges += cmd.points.length - 1;
+            }
+            drawPolyline(cmd.points, cmd.color, cmd.lineWidth, cmd.alpha);
+            break;
+            
+          case 'polygon':
+            // Count nodes and edges: n vertices create n edges (closed polygon)
+            if (cmd.points) {
+              totalNodes += cmd.points.length;
+              totalEdges += cmd.points.length; // Closed polygon: n vertices = n edges
+            }
+            drawPolygon(cmd.points, cmd.fillColor, cmd.strokeColor, cmd.lineWidth, cmd.alpha);
+            break;
+            
+          case 'ellipse':
+            drawEllipse(cmd.center, cmd.width, cmd.height, cmd.fillColor, cmd.strokeColor, cmd.lineWidth);
+            break;
+            
+          case 'error':
+            status.textContent = 'Error: ' + cmd.message;
+            generateBtn.disabled = false;
+            generateBtn.textContent = 'Generate';
+            break;
+        }
+      }
+    </script>
+  </body>
+</html>

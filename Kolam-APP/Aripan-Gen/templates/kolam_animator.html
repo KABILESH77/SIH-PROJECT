@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aripan Kolam Animator - Bihar/Mithila Sacred Geometry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #DAA520;
+            --bg-dark: #1a1a1a;
+            --bg-light: #2d2d2d;
+            --text-light: #f0f0f0;
+            --text-muted: #b0b0b0;
+            --border-color: #404040;
+            --accent-cream: #FFF8DC;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, #4a00e0 0%, #667eea 100%);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .header-content h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .header-content p {
+            font-size: 0.95rem;
+            color: var(--accent-cream);
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr 380px;
+            gap: 0;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sidebars */
+        .left-sidebar,
+        .right-sidebar {
+            background: var(--bg-light);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            height: calc(100vh - 100px);
+        }
+
+        .right-sidebar {
+            border-right: none;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .sidebar-content {
+            padding: 1.5rem;
+        }
+
+        .sidebar-content h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-intro {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* Control Sections */
+        .control-section {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .control-section h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-cream);
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .control-input {
+            width: 100%;
+            padding: 0.6rem;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.2);
+        }
+
+        .control-input option {
+            background: var(--bg-dark);
+        }
+
+        /* Slider */
+        .slider {
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: var(--border-color);
+            outline: none;
+            padding: 0;
+            border-radius: 3px;
+            margin: 0.5rem 0 0.8rem 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--secondary-color);
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+            margin-top: 0.5rem;
+        }
+
+        .value-display {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .control-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* Buttons */
+        .btn-primary,
+        .btn-secondary {
+            width: 100%;
+            padding: 0.9rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0.8rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #4a00e0 0%, #667eea 100%);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #3a00c0 0%, #5570d0 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-dark);
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            color: var(--bg-dark);
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-group button {
+            padding: 0.7rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px solid var(--secondary-color);
+            border-radius: 6px;
+            background: var(--bg-dark);
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-group button:hover {
+            background: var(--secondary-color);
+            color: var(--bg-dark);
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem;
+            padding-top: 1rem;
+            overflow: auto;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            background: #fef6e4;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            overflow: visible;
+            padding: 1.5rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 550px;
+        }
+
+        #kolamCanvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .loading {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Statistics Panel */
+        .stats-panel {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            max-width: 600px;
+            margin-bottom: 1rem;
+        }
+
+        .stats-panel h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            background: var(--bg-dark);
+            padding: 0.8rem;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* Phase Indicator */
+        .phase-indicator {
+            background: var(--bg-dark);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .phase-name {
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-size: 1rem;
+        }
+
+        /* Mathematical Operations */
+        .math-table-container {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .empty-state {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .math-operation {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .math-operation:hover {
+            background: rgba(218, 165, 32, 0.05);
+        }
+
+        .operation-type {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .operation-formula {
+            font-family: 'Courier New', monospace;
+            background: var(--bg-light);
+            padding: 0.6rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #90EE90;
+            margin: 0.5rem 0;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        /* Scrollbar Styling */
+        .left-sidebar::-webkit-scrollbar,
+        .right-sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .left-sidebar::-webkit-scrollbar-track,
+        .right-sidebar::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        .left-sidebar::-webkit-scrollbar-thumb,
+        .right-sidebar::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .left-sidebar::-webkit-scrollbar-thumb:hover,
+        .right-sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 280px 1fr 320px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+            }
+            
+            .left-sidebar,
+            .right-sidebar {
+                height: auto;
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🕉️ Aripan Kolam Animator</h1>
+                <p>Sacred Geometry from Bihar & Mithila Traditions - Animated Step-by-Step</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Left Sidebar - Controls -->
+            <aside class="left-sidebar">
+                <div class="sidebar-content">
+                    <h2>🎛️ Customization Controls</h2>
+                    
+                    <!-- Preset Selection -->
+                    <div class="control-section">
+                        <h3>Quick Presets</h3>
+                        <select id="presetSelect" class="control-input">
+                            <option value="">-- Select Preset --</option>
+                            <option value="aripan_4">Four-Petal (Square)</option>
+                            <option value="aripan_6">Six-Petal (Hexagonal)</option>
+                            <option value="aripan_8">Eight-Petal Lotus</option>
+                            <option value="aripan_12">Twelve-Petal (Elaborate)</option>
+                            <option value="lotus_8">Classic Lotus</option>
+                            <option value="star_6">Star of David</option>
+                        </select>
+                    </div>
+
+                    <!-- Pattern Settings -->
+                    <div class="control-section">
+                        <h3>Pattern Settings</h3>
+                        <label>
+                            Number of Petals 
+                            <span class="value-display" id="petalValue">8</span>
+                        </label>
+                        <input type="range" id="nPetals" class="slider" min="4" max="16" value="8" step="1">
+                        
+                        <label>Style</label>
+                        <select id="styleSelect" class="control-input">
+                            <option value="classic">Classic</option>
+                            <option value="lotus" selected>Lotus</option>
+                            <option value="star">Star</option>
+                            <option value="simple">Simple</option>
+                        </select>
+                    </div>
+
+                    <!-- Animation Settings -->
+                    <div class="control-section">
+                        <h3>Animation</h3>
+                        <label>
+                            Drawing Speed 
+                            <span class="value-display" id="speedValue">25 ms</span>
+                        </label>
+                        <input type="range" id="animSpeed" class="slider" min="10" max="100" value="25" step="5">
+                        <p class="control-hint">Faster ← → Slower (turtle pen speed)</p>
+                        
+                        <label>
+                            Drawing Smoothness 
+                            <span class="value-display" id="stepsValue">300</span>
+                        </label>
+                        <input type="range" id="totalSteps" class="slider" min="150" max="500" value="300" step="25">
+                        <p class="control-hint">More steps = smoother pen movement</p>
+                    </div>
+
+                    <!-- Playback Controls -->
+                    <div class="control-section">
+                        <h3>Playback</h3>
+                        <div class="btn-group">
+                            <button id="playBtn">▶ Play</button>
+                            <button id="pauseBtn">⏸ Pause</button>
+                            <button id="resetBtn">⏮ Reset</button>
+                            <button id="completeBtn">⏭ Complete</button>
+                        </div>
+                        
+                        <div class="phase-indicator">
+                            <div>Current Phase:</div>
+                            <div class="phase-name" id="currentPhase">Ready</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center - Canvas -->
+            <main class="canvas-area">
+                <div class="canvas-container">
+                    <img id="kolamCanvas" src="" alt="Kolam Pattern" style="display: none;">
+                    <div class="loading" id="loadingText">Click Play to start animation</div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <!-- Element Statistics -->
+                <div id="stats" class="stats-panel">
+                    <h3>📊 Animation Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Current Step</span>
+                            <span id="currentStep" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Progress</span>
+                            <span id="progressPercent" class="stat-value">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">FPS</span>
+                            <span id="fpsCounter" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar - Mathematical Details -->
+            <aside class="right-sidebar">
+                <div class="sidebar-content">
+                    <h2>📐 Mathematical Generation</h2>
+                    <p class="sidebar-intro">Track how each element is generated using mathematical formulas</p>
+                    
+                    <div id="math-operations" class="math-table-container">
+                        <div class="math-operation">
+                            <div class="operation-type">Foundation Dots</div>
+                            <div class="operation-formula">P(i) = (r·cos(2πi/n), r·sin(2πi/n))</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Grid points in polar coordinates</p>
+                        </div>
+                        <div class="math-operation">
+                            <div class="operation-type">Radial Guides</div>
+                            <div class="operation-formula">θᵢ = 2π × i / n</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Angular divisions for symmetry</p>
+                        </div>
+                        <div class="math-operation">
+                            <div class="operation-type">Star Polygon</div>
+                            <div class="operation-formula">{n/k} where gcd(n,k) = 1</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Schlafli symbol for star shapes</p>
+                        </div>
+                        <div class="math-operation">
+                            <div class="operation-type">Petal Curves</div>
+                            <div class="operation-formula">r(θ) = a·cos(kθ)</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Rose curve equation</p>
+                        </div>
+                        <div class="math-operation">
+                            <div class="operation-type">Border</div>
+                            <div class="operation-formula">C = 2πr</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Circumference calculation</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let currentStep = 0;
+        let totalSteps = 300;
+        let isPlaying = false;
+        let animationInterval = null;
+        let nPetals = 8;
+        let style = 'lotus';
+        let animSpeed = 25;
+        let lastFrameTime = Date.now();
+        let frameCount = 0;
+        let fpsInterval = null;
+        let pendingFrame = null;
+        
+        // Simplified phase tracking
+        const phaseNames = [
+            { end: 0.20, name: 'Drawing Foundation Dots' },
+            { end: 0.30, name: 'Drawing Radial Guides' },
+            { end: 0.40, name: 'Drawing Center Circles' },
+            { end: 0.55, name: 'Drawing Star Polygon' },
+            { end: 0.65, name: 'Drawing Inner Star' },
+            { end: 0.85, name: 'Drawing Petals' },
+            { end: 0.95, name: 'Adding Decorations' },
+            { end: 1.00, name: 'Drawing Border' }
+        ];
+        
+        // Elements
+        const canvas = document.getElementById('kolamCanvas');
+        const loadingText = document.getElementById('loadingText');
+        const progressFill = document.getElementById('progressFill');
+        const currentStepEl = document.getElementById('currentStep');
+        const progressPercentEl = document.getElementById('progressPercent');
+        const fpsCounterEl = document.getElementById('fpsCounter');
+        const currentPhaseEl = document.getElementById('currentPhase');
+        
+        const nPetalsInput = document.getElementById('nPetals');
+        const petalValueEl = document.getElementById('petalValue');
+        const styleSelect = document.getElementById('styleSelect');
+        const animSpeedInput = document.getElementById('animSpeed');
+        const speedValueEl = document.getElementById('speedValue');
+        const totalStepsInput = document.getElementById('totalSteps');
+        const stepsValueEl = document.getElementById('stepsValue');
+        const presetSelect = document.getElementById('presetSelect');
+        
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const completeBtn = document.getElementById('completeBtn');
+        
+        // Update current phase display
+        function updatePhaseDisplay() {
+            const progress = currentStep / totalSteps;
+            for (let phase of phaseNames) {
+                if (progress <= phase.end) {
+                    currentPhaseEl.textContent = phase.name;
+                    return;
+                }
+            }
+            currentPhaseEl.textContent = 'Complete';
+        }
+        
+        // Fetch and display frame
+        async function fetchFrame(step) {
+            if (pendingFrame) {
+                return;
+            }
+            
+            pendingFrame = fetch('/api/generate_frame', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    n_petals: nPetals,
+                    style: style,
+                    step: step,
+                    total_steps: totalSteps
+                })
+            });
+            
+            try {
+                const response = await pendingFrame;
+                const data = await response.json();
+                canvas.src = 'data:image/png;base64,' + data.image;
+                canvas.style.display = 'block';
+                loadingText.style.display = 'none';
+                
+                // Update stats
+                currentStep = step;
+                currentStepEl.textContent = step;
+                const percent = Math.round((step / totalSteps) * 100);
+                progressPercentEl.textContent = percent + '%';
+                progressFill.style.width = percent + '%';
+                
+                updatePhaseDisplay();
+                frameCount++;
+                
+            } catch (error) {
+                console.error('Error fetching frame:', error);
+                loadingText.textContent = 'Error: ' + error.message;
+            } finally {
+                pendingFrame = null;
+            }
+        }
+        
+        // Animation loop
+        function startAnimation() {
+            if (isPlaying) return;
+            isPlaying = true;
+            playBtn.textContent = '⏸ Playing...';
+            
+            animationInterval = setInterval(async () => {
+                if (currentStep >= totalSteps) {
+                    stopAnimation();
+                    currentPhaseEl.textContent = 'Complete';
+                    return;
+                }
+                
+                await fetchFrame(currentStep);
+                currentStep++;
+            }, animSpeed);
+            
+            // FPS counter
+            frameCount = 0;
+            fpsInterval = setInterval(() => {
+                fpsCounterEl.textContent = frameCount;
+                frameCount = 0;
+            }, 1000);
+        }
+        
+        function stopAnimation() {
+            isPlaying = false;
+            if (animationInterval) {
+                clearInterval(animationInterval);
+                animationInterval = null;
+            }
+            if (fpsInterval) {
+                clearInterval(fpsInterval);
+                fpsInterval = null;
+            }
+            playBtn.textContent = '▶ Play';
+        }
+        
+        function resetAnimation() {
+            stopAnimation();
+            currentStep = 0;
+            currentStepEl.textContent = '0';
+            progressPercentEl.textContent = '0%';
+            progressFill.style.width = '0%';
+            currentPhaseEl.textContent = 'Ready';
+            canvas.style.display = 'none';
+            loadingText.style.display = 'block';
+            loadingText.textContent = 'Click Play to start animation';
+        }
+        
+        async function completeAnimation() {
+            stopAnimation();
+            currentStep = totalSteps;
+            await fetchFrame(totalSteps);
+        }
+        
+        // Event listeners
+        playBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                startAnimation();
+            }
+        });
+        
+        pauseBtn.addEventListener('click', stopAnimation);
+        resetBtn.addEventListener('click', resetAnimation);
+        completeBtn.addEventListener('click', completeAnimation);
+        
+        nPetalsInput.addEventListener('input', (e) => {
+            nPetals = parseInt(e.target.value);
+            petalValueEl.textContent = nPetals;
+            if (!isPlaying) resetAnimation();
+        });
+        
+        styleSelect.addEventListener('change', (e) => {
+            style = e.target.value;
+            if (!isPlaying) resetAnimation();
+        });
+        
+        animSpeedInput.addEventListener('input', (e) => {
+            animSpeed = parseInt(e.target.value);
+            speedValueEl.textContent = animSpeed + ' ms';
+            
+            if (isPlaying) {
+                stopAnimation();
+                startAnimation();
+            }
+        });
+        
+        totalStepsInput.addEventListener('input', (e) => {
+            totalSteps = parseInt(e.target.value);
+            stepsValueEl.textContent = totalSteps;
+            if (!isPlaying) resetAnimation();
+        });
+        
+        presetSelect.addEventListener('change', async (e) => {
+            const presetName = e.target.value;
+            if (!presetName) return;
+            
+            const response = await fetch('/api/presets');
+            const data = await response.json();
+            const preset = data.presets[presetName];
+            
+            if (preset) {
+                nPetals = preset.n_petals;
+                style = preset.style;
+                
+                nPetalsInput.value = nPetals;
+                petalValueEl.textContent = nPetals;
+                styleSelect.value = style;
+                
+                resetAnimation();
+            }
+        });
+        
+        // Initial load
+        fetchFrame(0);
+    </script>
+</body>
+</html>

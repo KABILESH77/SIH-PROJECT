@@ -1,0 +1,40 @@
+# Render Blueprint for Kolam-APP
+# This file allows one-click deployment on Render.com
+
+services:
+  # Backend API Service
+  - type: web
+    name: kolam-backend
+    env: python
+    region: oregon  # or singapore, frankfurt, ohio
+    plan: free
+    buildCommand: pip install -r backend-requirements.txt
+    startCommand: gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 1 --threads 2
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: GEMINI_API_KEY
+        sync: false  # Set this manually in Render dashboard
+      - key: MISTRAL_API_KEY
+        sync: false  # Set this manually in Render dashboard
+      - key: FRONTEND_URL
+        value: https://kolamist.tech
+
+  # Frontend Static Site
+  - type: web
+    name: kolam-frontend
+    env: static
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://nareshlab-kolam-backend.hf.space
+      - key: VITE_HF_TOKEN
+        sync: false  # Set this manually in Render dashboard - required for private HuggingFace Space

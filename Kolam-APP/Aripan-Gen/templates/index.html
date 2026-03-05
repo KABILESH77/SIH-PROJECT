@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aripan Kolam Generator - Bihar/Mithila Sacred Geometry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #DAA520;
+            --bg-dark: #1a1a1a;
+            --bg-light: #2d2d2d;
+            --text-light: #f0f0f0;
+            --text-muted: #b0b0b0;
+            --border-color: #404040;
+            --accent-cream: #FFF8DC;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, #4a00e0 0%, #667eea 100%);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .header-content h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .header-content p {
+            font-size: 0.95rem;
+            color: var(--accent-cream);
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr 380px;
+            gap: 0;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sidebars */
+        .left-sidebar,
+        .right-sidebar {
+            background: var(--bg-light);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            height: calc(100vh - 100px);
+        }
+
+        .right-sidebar {
+            border-right: none;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .sidebar-content {
+            padding: 1.5rem;
+        }
+
+        .sidebar-content h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-intro {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* Control Sections */
+        .control-section {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .control-section h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-cream);
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .control-input,
+        input[type="number"] {
+            width: 100%;
+            padding: 0.6rem;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-input:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.2);
+        }
+
+        .control-input option {
+            background: var(--bg-dark);
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+            margin-top: 0.5rem;
+        }
+
+        label span {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 0.9rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(90deg, #4a00e0 0%, #667eea 100%);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #3a00c0 0%, #5570d0 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem;
+            padding-top: 1rem;
+            overflow: auto;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            overflow: visible;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        #canvas {
+            width: 100%;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        #canvas svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .placeholder {
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .placeholder h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* Statistics Panel */
+        .stats-panel {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            max-width: 600px;
+            margin-bottom: 1rem;
+        }
+
+        .stats-panel h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            background: var(--bg-dark);
+            padding: 0.8rem;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* Mathematical Operations */
+        .math-table-container {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .empty-state {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .math-operation {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .math-operation:hover {
+            background: rgba(218, 165, 32, 0.05);
+        }
+
+        .operation-type {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .operation-formula {
+            font-family: 'Courier New', monospace;
+            background: var(--bg-light);
+            padding: 0.6rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #90EE90;
+            margin: 0.5rem 0;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        /* Scrollbar Styling */
+        .left-sidebar::-webkit-scrollbar,
+        .right-sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .left-sidebar::-webkit-scrollbar-track,
+        .right-sidebar::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        .left-sidebar::-webkit-scrollbar-thumb,
+        .right-sidebar::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .left-sidebar::-webkit-scrollbar-thumb:hover,
+        .right-sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 260px 1fr 300px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+            }
+            
+            .left-sidebar,
+            .right-sidebar {
+                height: auto;
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🕉️ Aripan Kolam Generator</h1>
+                <p>Sacred Geometry from Bihar & Mithila Traditions - Generated Mathematically</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Left Sidebar - Controls -->
+            <aside class="left-sidebar">
+                <div class="sidebar-content">
+                    <h2>🎛️ Customization Controls</h2>
+                    
+                    <!-- Preset Selection -->
+                    <div class="control-section">
+                        <h3>Quick Presets</h3>
+                        <select id="preset" class="control-input">
+                            <option value="">-- Select Preset --</option>
+                            <option value="aripan_classic">Aripan Classic</option>
+                            <option value="mithila_flower" selected>Mithila Flower</option>
+                            <option value="bihar_weave">Bihar Weave</option>
+                            <option value="grid_loops">Grid Loops</option>
+                        </select>
+                    </div>
+
+                    <!-- Grid Settings -->
+                    <div class="control-section">
+                        <h3>Grid Settings</h3>
+                        <label>Grid Size</label>
+                        <input id="grid" type="number" value="9" min="3">
+                        
+                        <label>Mode</label>
+                        <select id="mode" class="control-input">
+                            <option value="kolam" selected>Kolam (rule-based)</option>
+                            <option value="contours">Math contours</option>
+                        </select>
+                        
+                        <label>Spacing</label>
+                        <input id="spacing" type="number" value="46">
+                        
+                        <label>Symmetry</label>
+                        <input id="sym" type="number" value="6" min="1">
+                    </div>
+
+                    <!-- Mathematical Controls -->
+                    <div class="control-section">
+                        <h3>Mathematical Controls</h3>
+                        <label>Eigen Weight</label>
+                        <input id="eigen_w" type="number" value="0.7" step="0.1">
+                        
+                        <label>Eigen Index</label>
+                        <input id="eigen_idx" type="number" value="2" min="0">
+                        
+                        <label>Harmonic Weight</label>
+                        <input id="harm_w" type="number" value="0.4" step="0.1">
+                        
+                        <label>Resample</label>
+                        <input id="resample" type="number" value="320">
+                    </div>
+
+                    <!-- Generate Button -->
+                    <div class="control-section">
+                        <button id="gen" class="btn-primary">✨ Generate Aripan Kolam</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center - Canvas -->
+            <main class="canvas-area">
+                <div class="canvas-container">
+                    <div id="canvas"></div>
+                </div>
+                
+                <!-- Element Statistics -->
+                <div id="stats" class="stats-panel">
+                    <h3>📊 Pattern Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Grid Size</span>
+                            <span id="stat-grid" class="stat-value">9</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Symmetry</span>
+                            <span id="stat-sym" class="stat-value">6</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Curves</span>
+                            <span id="stat-curves" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar - Mathematical Details -->
+            <aside class="right-sidebar">
+                <div class="sidebar-content">
+                    <h2>📐 Mathematical Generation</h2>
+                    <p class="sidebar-intro">Track how each element is generated using mathematical formulas</p>
+                    
+                    <div id="math-operations" class="math-table-container">
+                        <div class="empty-state" id="empty-state">
+                            <p>🧮 Mathematical operations will appear here after generation</p>
+                        </div>
+                        <div class="math-operation" id="math-op-1" style="display:none;">
+                            <div class="operation-type">Radial Symmetry</div>
+                            <div class="operation-formula">θᵢ = 2π × i / n</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Points distributed evenly around center</p>
+                        </div>
+                        <div class="math-operation" id="math-op-2" style="display:none;">
+                            <div class="operation-type">Spectral Decomposition</div>
+                            <div class="operation-formula">v = λ × eigenvector</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Pattern modes from graph Laplacian</p>
+                        </div>
+                        <div class="math-operation" id="math-op-3" style="display:none;">
+                            <div class="operation-type">Harmonic Series</div>
+                            <div class="operation-formula">f(θ) = Σ aₙ sin(nθ)</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Smooth curves from frequency components</p>
+                        </div>
+                        <div class="math-operation" id="math-op-4" style="display:none;">
+                            <div class="operation-type">Bezier Interpolation</div>
+                            <div class="operation-formula">B(t) = (1-t)²P₀ + 2(1-t)tP₁ + t²P₂</div>
+                            <p style="font-size: 0.8rem; color: #b0b0b0;">Smooth curve connections</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const gen = document.getElementById('gen');
+
+        function paramsFromUI(){
+            return {
+                mode: document.getElementById('mode').value,
+                grid: document.getElementById('grid').value,
+                preset: document.getElementById('preset').value,
+                spacing: document.getElementById('spacing').value,
+                sym: document.getElementById('sym').value,
+                eigen_w: document.getElementById('eigen_w').value,
+                eigen_idx: document.getElementById('eigen_idx').value,
+                harm_w: document.getElementById('harm_w').value,
+                resample: document.getElementById('resample').value,
+            };
+        }
+
+        function showSVG(polylines, canvasSize=600){
+            const box = canvasSize;
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNS, 'svg');
+            svg.setAttribute('width', box);
+            svg.setAttribute('height', box);
+            svg.setAttribute('viewBox', '0 0 '+box+' '+box);
+            svg.style.background = '#fff';
+            svg.innerHTML = '';
+
+            let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
+            for(const p of polylines){
+                for(const pt of p){ 
+                    minx = Math.min(minx, pt[0]); 
+                    miny = Math.min(miny, pt[1]); 
+                    maxx = Math.max(maxx, pt[0]); 
+                    maxy = Math.max(maxy, pt[1]); 
+                }
+            }
+            const w = maxx - minx || 1;
+            const h = maxy - miny || 1;
+            const sx = (box-20) / w;
+            const sy = (box-20) / h;
+            const s = Math.min(sx, sy);
+            const tx = (box - w*s)/2 - minx*s;
+            const ty = (box - h*s)/2 - miny*s;
+
+            for(const p of polylines){
+                const path = document.createElementNS(svgNS,'path');
+                let d = '';
+                for(let i=0;i<p.length;i++){
+                    const x = p[i][0]*s + tx;
+                    const y = p[i][1]*s + ty;
+                    if(i==0) d += `M ${x} ${y} `; else d += `L ${x} ${y} `;
+                }
+                path.setAttribute('d', d);
+                path.setAttribute('fill','none');
+                path.setAttribute('stroke', '#111');
+                path.setAttribute('stroke-width', 1.2);
+                svg.appendChild(path);
+            }
+
+            canvas.innerHTML = '';
+            canvas.appendChild(svg);
+
+            // Update stats
+            document.getElementById('stat-grid').textContent = document.getElementById('grid').value;
+            document.getElementById('stat-sym').textContent = document.getElementById('sym').value;
+            document.getElementById('stat-curves').textContent = polylines.length;
+
+            // Show math operations
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('math-op-1').style.display = 'block';
+            document.getElementById('math-op-2').style.display = 'block';
+            document.getElementById('math-op-3').style.display = 'block';
+            document.getElementById('math-op-4').style.display = 'block';
+        }
+
+        async function request(){
+            const p = paramsFromUI();
+            const qs = new URLSearchParams(p);
+            const url = '/contours_math_json?' + qs.toString();
+            const r = await fetch(url);
+            const j = await r.json();
+            showSVG(j.polylines);
+        }
+
+        gen.addEventListener('click', request);
+        // Auto generate once
+        request();
+    </script>
+</body>
+</html>

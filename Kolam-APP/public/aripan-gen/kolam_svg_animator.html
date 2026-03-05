@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aripan Kolam - Advanced SVG Animation v2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        header h1 { font-size: 2rem; margin-bottom: 8px; }
+        header p { opacity: 0.9; font-size: 1rem; }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 25px;
+            padding: 25px;
+        }
+        
+        .controls {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 18px 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .section-title:first-child { margin-top: 0; }
+        
+        .control-group {
+            margin-bottom: 14px;
+        }
+        
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1e293b;
+            font-size: 0.85rem;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        .value-display {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 7px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: white;
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        
+        button {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+        .btn-secondary { background: #e2e8f0; color: #1e293b; }
+        .btn-secondary:hover { background: #cbd5e1; }
+        
+        .canvas-container {
+            background: #fef6e4;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 600px;
+            border: 3px solid #e2e8f0;
+            padding: 20px;
+        }
+        
+        #kolam-svg {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+        }
+        
+        .progress-bar {
+            width: 100%;
+            max-width: 550px;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .stat-value { font-size: 1.2rem; font-weight: 700; color: #667eea; }
+        .stat-label { font-size: 0.75rem; color: #64748b; margin-top: 2px; }
+        
+        .phase-indicator {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        
+        .phase-name { font-weight: 700; color: #667eea; }
+        
+        .hint { font-size: 0.7rem; color: #64748b; margin-top: 3px; }
+        
+        .dual-control {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        @media (max-width: 1000px) {
+            .main-content { grid-template-columns: 1fr; }
+            .controls { max-height: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🕉️ Aripan Kolam Animator</h1>
+            <p>Advanced SVG Animation - Bihar/Mithila Sacred Geometry</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="controls">
+                <!-- Core Pattern -->
+                <div class="section-title">🌸 Core Pattern</div>
+                
+                <div class="control-group">
+                    <label>Petal Count <span class="value-display" id="petalValue">8</span></label>
+                    <input type="range" id="nPetals" min="3" max="24" value="8" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <label>Inner Layers <span class="value-display" id="layersValue">3</span></label>
+                    <input type="range" id="innerLayers" min="1" max="6" value="3" step="1">
+                    <div class="hint">Number of concentric ring layers</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Layer Spacing <span class="value-display" id="spacingValue">1.0</span></label>
+                    <input type="range" id="layerSpacing" min="0.5" max="2" value="1" step="0.1">
+                    <div class="hint">Distance between layers</div>
+                </div>
+                
+                <!-- Weaving & Details -->
+                <div class="section-title">🔗 Weaving & Details</div>
+                
+                <div class="control-group">
+                    <label>Weave Complexity <span class="value-display" id="weaveValue">2</span></label>
+                    <input type="range" id="weaveComplexity" min="1" max="5" value="2" step="1">
+                    <div class="hint">Interlacing pattern complexity</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Petal Curvature <span class="value-display" id="curvatureValue">0.7</span></label>
+                    <input type="range" id="petalCurvature" min="0.1" max="1.5" value="0.7" step="0.1">
+                    <div class="hint">Petal bend intensity</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Curve Smoothness <span class="value-display" id="smoothnessValue">10</span></label>
+                    <input type="range" id="curveSmoothness" min="3" max="20" value="10" step="1">
+                    <div class="hint">Arc interpolation points</div>
+                </div>
+                
+                <!-- Fractal Decoration -->
+                <div class="section-title">🌀 Fractal Decoration</div>
+                
+                <div class="control-group">
+                    <label>Recursion Depth <span class="value-display" id="recursionValue">0</span></label>
+                    <input type="range" id="recursionDepth" min="0" max="3" value="0" step="1">
+                    <div class="hint">Self-similar pattern depth (0 = off)</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Scaling Factor <span class="value-display" id="scalingValue">0.4</span></label>
+                    <input type="range" id="scalingFactor" min="0.2" max="0.6" value="0.4" step="0.05">
+                    <div class="hint">Size ratio for recursive elements</div>
+                </div>
+                
+                <!-- Visual Style -->
+                <div class="section-title">🎨 Visual Style</div>
+                
+                <div class="dual-control">
+                    <div class="control-group">
+                        <label>Line Width <span class="value-display" id="lineWidthValue">2.0</span></label>
+                        <input type="range" id="lineWidth" min="0.5" max="5" value="2" step="0.5">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Center Size <span class="value-display" id="centerSizeValue">18</span></label>
+                        <input type="range" id="centerSize" min="8" max="35" value="18" step="1">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Style</label>
+                    <select id="styleSelect">
+                        <option value="classic">Classic</option>
+                        <option value="lotus" selected>Lotus</option>
+                        <option value="star">Star</option>
+                        <option value="weave">Woven</option>
+                        <option value="fractal">Fractal</option>
+                    </select>
+                </div>
+                
+                <!-- Animation -->
+                <div class="section-title">⚡ Animation</div>
+                
+                <div class="control-group">
+                    <label>Drawing Speed <span class="value-display" id="speedValue">1.0x</span></label>
+                    <input type="range" id="animSpeed" min="0.25" max="4" value="1" step="0.25">
+                </div>
+                
+                <div class="control-group">
+                    <label>Presets</label>
+                    <select id="presetSelect">
+                        <option value="">-- Select Preset --</option>
+                        <option value="simple4">Simple 4-Petal</option>
+                        <option value="lotus8">Classic Lotus</option>
+                        <option value="elaborate12">Elaborate 12-Petal</option>
+                        <option value="woven16">Woven Pattern</option>
+                        <option value="fractal8">Fractal Mandala</option>
+                        <option value="complex24">Complex 24-Petal</option>
+                    </select>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn-primary" id="playBtn">▶ Draw</button>
+                    <button class="btn-secondary" id="pauseBtn">⏸ Pause</button>
+                    <button class="btn-secondary" id="resetBtn">⏮ Reset</button>
+                    <button class="btn-secondary" id="completeBtn">⏭ Complete</button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="progressPercent">0%</div>
+                        <div class="stat-label">Progress</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="elementCount">0</div>
+                        <div class="stat-label">Elements</div>
+                    </div>
+                </div>
+                
+                <div class="phase-indicator">
+                    <div>Drawing: <span class="phase-name" id="currentPhase">Ready</span></div>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <svg id="kolam-svg" viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="-120" y="-120" width="240" height="240" fill="#fef6e4"/>
+                </svg>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+// ========== Advanced Kolam Generator ==========
+class KolamGenerator {
+    constructor(options = {}) {
+        // Core pattern
+        this.n = Math.max(3, Math.min(24, options.nPetals || 8));
+        this.style = options.style || 'lotus';
+        this.innerLayers = Math.max(1, Math.min(6, options.innerLayers || 3));
+        this.layerSpacing = Math.max(0.5, Math.min(2, options.layerSpacing || 1.0));
+        
+        // Weaving & details
+        this.weaveComplexity = Math.max(1, Math.min(5, options.weaveComplexity || 2));
+        this.petalCurvature = Math.max(0.1, Math.min(1.5, options.petalCurvature || 0.7));
+        this.curveSmoothness = Math.max(3, Math.min(20, options.curveSmoothness || 10));
+        
+        // Fractal
+        this.recursionDepth = Math.max(0, Math.min(3, options.recursionDepth || 0));
+        this.scalingFactor = Math.max(0.2, Math.min(0.6, options.scalingFactor || 0.4));
+        
+        // Visual
+        this.lineWidth = Math.max(0.5, Math.min(5, options.lineWidth || 2.0));
+        this.centerSize = Math.max(8, Math.min(35, options.centerSize || 18));
+        
+        // Calculate radii based on settings
+        this.R_outer = 100;
+        this.R_center = this.centerSize;
+        this.R_petal_tip = 92;
+        this.R_petal_base = 25 + (this.innerLayers * 8 * this.layerSpacing);
+        this.R_star = this.R_petal_base + ((this.R_petal_tip - this.R_petal_base) * 0.4);
+        
+        // Precompute angles
+        this.angles = [];
+        for (let i = 0; i < this.n; i++) {
+            this.angles.push(2 * Math.PI * i / this.n - Math.PI / 2);
+        }
+        
+        // Drawing commands
+        this.commands = [];
+        this.generateCommands();
+    }
+    
+    polar(r, theta) {
+        return { x: r * Math.cos(theta), y: r * Math.sin(theta) };
+    }
+    
+    getStarSkip() {
+        // Weave complexity affects star skip pattern
+        const baseSkip = Math.floor(this.n / 3);
+        return Math.max(1, Math.min(baseSkip + this.weaveComplexity - 2, Math.floor(this.n / 2) - 1));
+    }
+    
+    generateCommands() {
+        this.commands = [];
+        
+        // Phase 1: Central dots
+        this.addCenterDots();
+        
+        // Phase 2: Radial guide lines - DISABLED to debug
+        // this.addRadialLines();
+        
+        // Phase 3: Inner layers (concentric rings)
+        this.addInnerLayers();
+        
+        // Phase 4: Center decoration
+        this.addCenterDecoration();
+        
+        // Phase 5: Star polygons (based on weave complexity)
+        this.addStarPolygons();
+        
+        // Phase 6: Petals
+        this.addPetals();
+        
+        // Phase 7: Weaving details
+        if (this.style === 'weave' || this.weaveComplexity > 2) {
+            this.addWeavingDetails();
+        }
+        
+        // Phase 8: Fractal decorations
+        if (this.recursionDepth > 0 || this.style === 'fractal') {
+            this.addFractalDecorations(0, 0, this.R_petal_tip * 0.35, Math.max(1, this.recursionDepth));
+        }
+        
+        // Phase 9: Tip decorations
+        this.addTipDecorations();
+        
+        // Phase 10: Border
+        this.addBorder();
+    }
+    
+    addCenterDots() {
+        // Center dot
+        this.commands.push({ 
+            type: 'dot', x: 0, y: 0, r: this.lineWidth * 3, 
+            color: '#1e293b', phase: 'Center Dots' 
+        });
+        
+        // Dots on layers
+        const layerRadii = this.getLayerRadii();
+        for (const radius of layerRadii) {
+            for (const theta of this.angles) {
+                const p = this.polar(radius, theta);
+                this.commands.push({ 
+                    type: 'dot', x: p.x, y: p.y, r: this.lineWidth * 1.2, 
+                    color: '#dc2626', phase: 'Center Dots' 
+                });
+            }
+        }
+        
+        // Half-angle dots for complexity
+        if (this.weaveComplexity >= 2) {
+            for (let i = 0; i < this.n; i++) {
+                const theta = this.angles[i] + Math.PI / this.n;
+                const p = this.polar(this.R_center * 1.5, theta);
+                this.commands.push({ 
+                    type: 'dot', x: p.x, y: p.y, r: this.lineWidth, 
+                    color: '#dc2626', phase: 'Center Dots' 
+                });
+            }
+        }
+    }
+    
+    getLayerRadii() {
+        const radii = [];
+        const step = (this.R_petal_base - this.R_center) / (this.innerLayers + 1);
+        for (let i = 1; i <= this.innerLayers; i++) {
+            radii.push(this.R_center + step * i * this.layerSpacing);
+        }
+        return radii;
+    }
+    
+    addRadialLines() {
+        for (const theta of this.angles) {
+            const end = this.polar(this.R_petal_tip, theta);
+            this.commands.push({ 
+                type: 'line', x1: 0, y1: 0, x2: end.x, y2: end.y,
+                stroke: '#94a3b8', width: this.lineWidth * 0.25, 
+                opacity: 0.3, phase: 'Radial Lines'
+            });
+        }
+    }
+    
+    addInnerLayers() {
+        // Concentric circles for each layer
+        const layerRadii = [this.R_center * 0.4, this.R_center, ...this.getLayerRadii(), this.R_petal_base];
+        
+        for (const r of layerRadii) {
+            this.commands.push({ 
+                type: 'circle', cx: 0, cy: 0, r: r,
+                stroke: '#1e293b', width: this.lineWidth * 0.7, 
+                fill: 'none', phase: 'Inner Layers'
+            });
+        }
+    }
+    
+    addCenterDecoration() {
+        // Filled center
+        this.commands.push({ 
+            type: 'circle', cx: 0, cy: 0, r: this.R_center * 0.3,
+            stroke: 'none', fill: '#1e293b', phase: 'Center'
+        });
+        
+        // Inner decorative pattern
+        if (this.style !== 'star' && this.innerLayers >= 2) {
+            const innerR = this.R_center * 0.7;
+            for (let i = 0; i < this.n; i++) {
+                const theta = this.angles[i];
+                const p1 = this.polar(innerR, theta);
+                const p2 = this.polar(innerR, theta + Math.PI / this.n);
+                this.commands.push({ 
+                    type: 'line', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+                    stroke: '#1e293b', width: this.lineWidth * 0.5, phase: 'Center'
+                });
+            }
+        }
+    }
+    
+    addStarPolygons() {
+        // Main star polygon
+        const k = this.getStarSkip();
+        this.drawStarPolygon(this.R_star, k, this.lineWidth * 0.9, 'Star Polygon');
+        
+        // Additional weave layers based on complexity
+        if (this.weaveComplexity >= 3) {
+            const innerStarR = this.R_petal_base * 0.7;
+            this.drawStarPolygon(innerStarR, Math.max(1, k - 1), this.lineWidth * 0.6, 'Inner Star');
+        }
+        
+        if (this.weaveComplexity >= 4) {
+            const outerStarR = this.R_petal_tip * 0.85;
+            this.drawStarPolygon(outerStarR, k, this.lineWidth * 0.5, 'Outer Star');
+        }
+        
+        if (this.weaveComplexity >= 5) {
+            // Alternating star
+            const altR = (this.R_petal_base + this.R_star) / 2;
+            this.drawAlternatingPolygon(altR, 'Complex Weave');
+        }
+    }
+    
+    drawStarPolygon(radius, skip, width, phase) {
+        const vertices = [];
+        for (const theta of this.angles) {
+            vertices.push(this.polar(radius, theta));
+        }
+        
+        // Draw star with skip pattern
+        for (let i = 0; i < this.n; i++) {
+            const p1 = vertices[i];
+            const p2 = vertices[(i + skip) % this.n];
+            this.commands.push({ 
+                type: 'line', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+                stroke: '#1e293b', width: width, phase: phase
+            });
+        }
+    }
+    
+    drawAlternatingPolygon(radius, phase) {
+        const vertices = [];
+        for (let i = 0; i < this.n; i++) {
+            const r = (i % 2 === 0) ? radius : radius * 0.6;
+            vertices.push(this.polar(r, this.angles[i]));
+        }
+        
+        for (let i = 0; i < vertices.length; i++) {
+            const p1 = vertices[i];
+            const p2 = vertices[(i + 1) % vertices.length];
+            this.commands.push({ 
+                type: 'line', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+                stroke: '#1e293b', width: this.lineWidth * 0.6, phase: phase
+            });
+        }
+    }
+    
+    addPetals() {
+        const petalWidth = Math.PI / this.n * this.petalCurvature;
+        
+        for (const theta of this.angles) {
+            const baseL = this.polar(this.R_petal_base, theta - petalWidth);
+            const baseR = this.polar(this.R_petal_base, theta + petalWidth);
+            const tip = this.polar(this.R_petal_tip, theta);
+            
+            // Control points with curvature adjustment
+            const curveFactor = this.petalCurvature;
+            const midDist = this.R_petal_base + (this.R_petal_tip - this.R_petal_base) * 0.5;
+            
+            const ctrlL1 = this.polar(midDist, theta - petalWidth * curveFactor * 0.8);
+            const ctrlL2 = this.polar(this.R_petal_tip * 0.95, theta - petalWidth * 0.15);
+            const ctrlR1 = this.polar(this.R_petal_tip * 0.95, theta + petalWidth * 0.15);
+            const ctrlR2 = this.polar(midDist, theta + petalWidth * curveFactor * 0.8);
+            
+            // Draw LEFT side of petal (from base to tip)
+            let leftD = `M ${baseL.x.toFixed(2)} ${baseL.y.toFixed(2)} `;
+            leftD += `C ${ctrlL1.x.toFixed(2)} ${ctrlL1.y.toFixed(2)}, ${ctrlL2.x.toFixed(2)} ${ctrlL2.y.toFixed(2)}, ${tip.x.toFixed(2)} ${tip.y.toFixed(2)}`;
+            
+            this.commands.push({ 
+                type: 'path', d: leftD, stroke: '#1e293b', 
+                width: this.lineWidth, fill: 'none', phase: 'Petals' 
+            });
+            
+            // Draw RIGHT side of petal (from tip to base)
+            let rightD = `M ${tip.x.toFixed(2)} ${tip.y.toFixed(2)} `;
+            rightD += `C ${ctrlR1.x.toFixed(2)} ${ctrlR1.y.toFixed(2)}, ${ctrlR2.x.toFixed(2)} ${ctrlR2.y.toFixed(2)}, ${baseR.x.toFixed(2)} ${baseR.y.toFixed(2)}`;
+            
+            this.commands.push({ 
+                type: 'path', d: rightD, stroke: '#1e293b', 
+                width: this.lineWidth, fill: 'none', phase: 'Petals' 
+            });
+            
+            // Inner petal detail for lotus/classic styles
+            if ((this.style === 'lotus' || this.style === 'classic') && this.innerLayers >= 2) {
+                const innerTip = this.polar(this.R_petal_tip * 0.75, theta);
+                const innerBaseL = this.polar(this.R_petal_base * 1.1, theta - petalWidth * 0.5);
+                const innerBaseR = this.polar(this.R_petal_base * 1.1, theta + petalWidth * 0.5);
+                
+                // Draw inner petal as two separate curves too
+                const innerCtrl = this.polar(this.R_petal_tip * 0.85, theta);
+                
+                let innerLeftD = `M ${innerBaseL.x.toFixed(2)} ${innerBaseL.y.toFixed(2)} `;
+                innerLeftD += `Q ${innerCtrl.x.toFixed(2)} ${innerCtrl.y.toFixed(2)}, ${innerTip.x.toFixed(2)} ${innerTip.y.toFixed(2)}`;
+                
+                this.commands.push({ 
+                    type: 'path', d: innerLeftD, stroke: '#1e293b', 
+                    width: this.lineWidth * 0.6, fill: 'none', phase: 'Petals' 
+                });
+                
+                let innerRightD = `M ${innerTip.x.toFixed(2)} ${innerTip.y.toFixed(2)} `;
+                innerRightD += `Q ${innerCtrl.x.toFixed(2)} ${innerCtrl.y.toFixed(2)}, ${innerBaseR.x.toFixed(2)} ${innerBaseR.y.toFixed(2)}`;
+                
+                this.commands.push({ 
+                    type: 'path', d: innerRightD, stroke: '#1e293b', 
+                    width: this.lineWidth * 0.6, fill: 'none', phase: 'Petals' 
+                });
+            }
+        }
+    }
+    
+    addWeavingDetails() {
+        // Interlacing arcs between petals
+        for (let i = 0; i < this.n; i++) {
+            const theta1 = this.angles[i];
+            const theta2 = this.angles[(i + 1) % this.n];
+            const midTheta = (theta1 + theta2) / 2;
+            
+            // Weave arcs at different radii
+            const weaveRadii = [this.R_petal_base * 0.8, this.R_star * 0.9];
+            
+            for (const r of weaveRadii) {
+                const p1 = this.polar(r, theta1 + Math.PI / this.n * 0.3);
+                const p2 = this.polar(r * 0.85, midTheta);
+                const p3 = this.polar(r, theta2 - Math.PI / this.n * 0.3);
+                
+                const d = `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Q ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}, ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`;
+                
+                this.commands.push({ 
+                    type: 'path', d: d, stroke: '#1e293b', 
+                    width: this.lineWidth * 0.5, fill: 'none', phase: 'Weaving' 
+                });
+            }
+        }
+    }
+    
+    addFractalDecorations(cx, cy, radius, depth) {
+        if (depth <= 0 || radius < 5) return;
+        
+        // Draw mini kolam at each petal tip
+        for (const theta of this.angles) {
+            const tipPos = this.polar(this.R_petal_tip * 0.65, theta);
+            const fractalR = radius * this.scalingFactor;
+            
+            // Mini star at each position
+            const miniN = Math.max(3, Math.floor(this.n / 2));
+            const miniAngles = [];
+            for (let i = 0; i < miniN; i++) {
+                miniAngles.push(2 * Math.PI * i / miniN + theta);
+            }
+            
+            // Draw mini polygon
+            for (let i = 0; i < miniN; i++) {
+                const p1 = {
+                    x: tipPos.x + fractalR * Math.cos(miniAngles[i]),
+                    y: tipPos.y + fractalR * Math.sin(miniAngles[i])
+                };
+                const p2 = {
+                    x: tipPos.x + fractalR * Math.cos(miniAngles[(i + 1) % miniN]),
+                    y: tipPos.y + fractalR * Math.sin(miniAngles[(i + 1) % miniN])
+                };
+                
+                this.commands.push({ 
+                    type: 'line', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+                    stroke: '#1e293b', width: this.lineWidth * 0.4, phase: 'Fractal'
+                });
+            }
+            
+            // Center dot for mini pattern
+            this.commands.push({ 
+                type: 'dot', x: tipPos.x, y: tipPos.y, r: this.lineWidth * 0.8, 
+                color: '#dc2626', phase: 'Fractal' 
+            });
+            
+            // Recurse
+            if (depth > 1) {
+                this.addFractalDecorations(tipPos.x, tipPos.y, fractalR, depth - 1);
+            }
+        }
+    }
+    
+    addTipDecorations() {
+        for (const theta of this.angles) {
+            const p = this.polar(this.R_petal_tip, theta);
+            
+            // Outer circle
+            this.commands.push({ 
+                type: 'circle', cx: p.x, cy: p.y, r: this.lineWidth * 2.5,
+                stroke: '#1e293b', width: this.lineWidth * 0.7, 
+                fill: 'none', phase: 'Tip Decorations'
+            });
+            
+            // Inner dot
+            this.commands.push({ 
+                type: 'dot', x: p.x, y: p.y, r: this.lineWidth * 1.2, 
+                color: '#dc2626', phase: 'Tip Decorations'
+            });
+        }
+    }
+    
+    addBorder() {
+        this.commands.push({ 
+            type: 'circle', cx: 0, cy: 0, r: this.R_outer,
+            stroke: '#1e293b', width: this.lineWidth * 1.25, 
+            fill: 'none', phase: 'Border'
+        });
+        
+        // Optional decorative border for complex patterns
+        if (this.innerLayers >= 4 || this.weaveComplexity >= 4) {
+            this.commands.push({ 
+                type: 'circle', cx: 0, cy: 0, r: this.R_outer * 1.05,
+                stroke: '#1e293b', width: this.lineWidth * 0.5, 
+                fill: 'none', phase: 'Border'
+            });
+        }
+    }
+}
+
+// ========== SVG Animator ==========
+class KolamAnimator {
+    constructor(svgElement) {
+        this.svg = svgElement;
+        this.generator = null;
+        this.elements = [];
+        this.isPlaying = false;
+        this.currentIndex = 0;
+        this.speed = 1.0;
+        this.animationId = null;
+        this.lastTime = 0;
+        this.baseInterval = 60; // ms per element at 1x speed
+        this.options = {};
+    }
+    
+    init(options) {
+        this.stop();
+        this.options = { ...options };
+        this.generator = new KolamGenerator(options);
+        this.elements = [];
+        this.currentIndex = 0;
+        
+        // Clear SVG
+        this.svg.innerHTML = '<rect x="-120" y="-120" width="240" height="240" fill="#fef6e4"/>';
+        
+        this.updateUI();
+    }
+    
+    createSVGElement(cmd) {
+        let el;
+        
+        if (cmd.type === 'dot') {
+            el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            el.setAttribute('cx', cmd.x);
+            el.setAttribute('cy', cmd.y);
+            el.setAttribute('r', 0);
+            el.setAttribute('fill', cmd.color);
+            el.dataset.targetR = cmd.r;
+            
+        } else if (cmd.type === 'line') {
+            el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            el.setAttribute('x1', cmd.x1);
+            el.setAttribute('y1', cmd.y1);
+            el.setAttribute('x2', cmd.x1);
+            el.setAttribute('y2', cmd.y1);
+            el.setAttribute('stroke', cmd.stroke);
+            el.setAttribute('stroke-width', cmd.width);
+            el.setAttribute('stroke-linecap', 'round');
+            if (cmd.opacity) el.setAttribute('opacity', cmd.opacity);
+            el.dataset.targetX2 = cmd.x2;
+            el.dataset.targetY2 = cmd.y2;
+            
+        } else if (cmd.type === 'circle') {
+            el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            el.setAttribute('cx', cmd.cx);
+            el.setAttribute('cy', cmd.cy);
+            el.setAttribute('r', 0);
+            el.setAttribute('stroke', cmd.stroke);
+            el.setAttribute('stroke-width', cmd.width);
+            el.setAttribute('fill', cmd.fill);
+            el.dataset.targetR = cmd.r;
+            
+        } else if (cmd.type === 'path') {
+            el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            el.setAttribute('d', cmd.d);
+            el.setAttribute('stroke', cmd.stroke);
+            el.setAttribute('stroke-width', cmd.width);
+            el.setAttribute('fill', cmd.fill);
+            el.setAttribute('stroke-linecap', 'round');
+            el.setAttribute('stroke-linejoin', 'round');
+            
+            // Get path length for animation
+            this.svg.appendChild(el);
+            const length = el.getTotalLength();
+            el.setAttribute('stroke-dasharray', length);
+            el.setAttribute('stroke-dashoffset', length);
+            el.dataset.pathLength = length;
+        }
+        
+        return el;
+    }
+    
+    animateElement(el, progress) {
+        const type = el.tagName;
+        
+        if (type === 'circle' && el.dataset.targetR) {
+            const targetR = parseFloat(el.dataset.targetR);
+            el.setAttribute('r', targetR * progress);
+            
+        } else if (type === 'line') {
+            const x1 = parseFloat(el.getAttribute('x1'));
+            const y1 = parseFloat(el.getAttribute('y1'));
+            const x2 = parseFloat(el.dataset.targetX2);
+            const y2 = parseFloat(el.dataset.targetY2);
+            
+            el.setAttribute('x2', x1 + (x2 - x1) * progress);
+            el.setAttribute('y2', y1 + (y2 - y1) * progress);
+            
+        } else if (type === 'path' && el.dataset.pathLength) {
+            const length = parseFloat(el.dataset.pathLength);
+            el.setAttribute('stroke-dashoffset', length * (1 - progress));
+        }
+    }
+    
+    draw() {
+        if (!this.isPlaying || !this.generator) return;
+        
+        const now = performance.now();
+        const elapsed = now - this.lastTime;
+        const interval = this.baseInterval / this.speed;
+        
+        if (elapsed >= interval) {
+            this.lastTime = now;
+            
+            if (this.currentIndex < this.generator.commands.length) {
+                const cmd = this.generator.commands[this.currentIndex];
+                const el = this.createSVGElement(cmd);
+                
+                if (el) {
+                    if (el.tagName !== 'path' || !el.dataset.pathLength) {
+                        this.svg.appendChild(el);
+                    }
+                    
+                    this.elements.push({ el, cmd, progress: 0 });
+                }
+                
+                this.currentIndex++;
+                this.updateUI();
+            }
+        }
+        
+        // Animate all elements
+        for (const item of this.elements) {
+            if (item.progress < 1) {
+                item.progress = Math.min(1, item.progress + 0.12 * this.speed);
+                this.animateElement(item.el, this.easeOutCubic(item.progress));
+            }
+        }
+        
+        // Continue or stop
+        if (this.currentIndex < this.generator.commands.length || this.elements.some(e => e.progress < 1)) {
+            this.animationId = requestAnimationFrame(() => this.draw());
+        } else {
+            this.isPlaying = false;
+            this.updateUI();
+        }
+    }
+    
+    easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+    
+    play() {
+        if (this.isPlaying) return;
+        if (!this.generator) return;
+        
+        this.isPlaying = true;
+        this.lastTime = performance.now();
+        this.animationId = requestAnimationFrame(() => this.draw());
+        this.updateUI();
+    }
+    
+    pause() {
+        this.isPlaying = false;
+        if (this.animationId) {
+            cancelAnimationFrame(this.animationId);
+            this.animationId = null;
+        }
+        this.updateUI();
+    }
+    
+    stop() {
+        this.pause();
+        this.currentIndex = 0;
+        this.elements = [];
+    }
+    
+    reset() {
+        if (this.options) {
+            this.init(this.options);
+        }
+    }
+    
+    complete() {
+        this.pause();
+        
+        if (!this.generator) return;
+        
+        // Draw all remaining elements instantly
+        while (this.currentIndex < this.generator.commands.length) {
+            const cmd = this.generator.commands[this.currentIndex];
+            const el = this.createSVGElement(cmd);
+            
+            if (el) {
+                if (el.tagName !== 'path') {
+                    this.svg.appendChild(el);
+                }
+                this.elements.push({ el, cmd, progress: 1 });
+                this.animateElement(el, 1);
+            }
+            
+            this.currentIndex++;
+        }
+        
+        // Complete all animations
+        for (const item of this.elements) {
+            item.progress = 1;
+            this.animateElement(item.el, 1);
+        }
+        
+        this.updateUI();
+    }
+    
+    setSpeed(speed) {
+        this.speed = speed;
+    }
+    
+    updateUI() {
+        const total = this.generator ? this.generator.commands.length : 0;
+        const percent = total > 0 ? Math.round((this.currentIndex / total) * 100) : 0;
+        
+        document.getElementById('progressPercent').textContent = percent + '%';
+        document.getElementById('progressFill').style.width = percent + '%';
+        document.getElementById('elementCount').textContent = this.currentIndex;
+        
+        const phase = this.currentIndex > 0 && this.currentIndex <= total 
+            ? this.generator.commands[Math.max(0, this.currentIndex - 1)].phase 
+            : (this.currentIndex >= total ? 'Complete!' : 'Ready');
+        document.getElementById('currentPhase').textContent = phase;
+        
+        document.getElementById('playBtn').textContent = this.isPlaying ? '⏸ Drawing...' : '▶ Draw';
+    }
+}
+
+// ========== Initialize & Controls ==========
+const svg = document.getElementById('kolam-svg');
+const animator = new KolamAnimator(svg);
+
+// Control elements
+const controls = {
+    nPetals: document.getElementById('nPetals'),
+    innerLayers: document.getElementById('innerLayers'),
+    layerSpacing: document.getElementById('layerSpacing'),
+    weaveComplexity: document.getElementById('weaveComplexity'),
+    petalCurvature: document.getElementById('petalCurvature'),
+    curveSmoothness: document.getElementById('curveSmoothness'),
+    recursionDepth: document.getElementById('recursionDepth'),
+    scalingFactor: document.getElementById('scalingFactor'),
+    lineWidth: document.getElementById('lineWidth'),
+    centerSize: document.getElementById('centerSize'),
+    style: document.getElementById('styleSelect'),
+    speed: document.getElementById('animSpeed'),
+    preset: document.getElementById('presetSelect')
+};
+
+// Value display elements
+const displays = {
+    nPetals: document.getElementById('petalValue'),
+    innerLayers: document.getElementById('layersValue'),
+    layerSpacing: document.getElementById('spacingValue'),
+    weaveComplexity: document.getElementById('weaveValue'),
+    petalCurvature: document.getElementById('curvatureValue'),
+    curveSmoothness: document.getElementById('smoothnessValue'),
+    recursionDepth: document.getElementById('recursionValue'),
+    scalingFactor: document.getElementById('scalingValue'),
+    lineWidth: document.getElementById('lineWidthValue'),
+    centerSize: document.getElementById('centerSizeValue'),
+    speed: document.getElementById('speedValue')
+};
+
+// Get current options from controls
+function getOptions() {
+    return {
+        nPetals: parseInt(controls.nPetals.value),
+        innerLayers: parseInt(controls.innerLayers.value),
+        layerSpacing: parseFloat(controls.layerSpacing.value),
+        weaveComplexity: parseInt(controls.weaveComplexity.value),
+        petalCurvature: parseFloat(controls.petalCurvature.value),
+        curveSmoothness: parseInt(controls.curveSmoothness.value),
+        recursionDepth: parseInt(controls.recursionDepth.value),
+        scalingFactor: parseFloat(controls.scalingFactor.value),
+        lineWidth: parseFloat(controls.lineWidth.value),
+        centerSize: parseInt(controls.centerSize.value),
+        style: controls.style.value
+    };
+}
+
+// Update displays
+function updateDisplays() {
+    displays.nPetals.textContent = controls.nPetals.value;
+    displays.innerLayers.textContent = controls.innerLayers.value;
+    displays.layerSpacing.textContent = parseFloat(controls.layerSpacing.value).toFixed(1);
+    displays.weaveComplexity.textContent = controls.weaveComplexity.value;
+    displays.petalCurvature.textContent = parseFloat(controls.petalCurvature.value).toFixed(1);
+    displays.curveSmoothness.textContent = controls.curveSmoothness.value;
+    displays.recursionDepth.textContent = controls.recursionDepth.value;
+    displays.scalingFactor.textContent = parseFloat(controls.scalingFactor.value).toFixed(2);
+    displays.lineWidth.textContent = parseFloat(controls.lineWidth.value).toFixed(1);
+    displays.centerSize.textContent = controls.centerSize.value;
+    displays.speed.textContent = parseFloat(controls.speed.value).toFixed(2) + 'x';
+}
+
+// Initialize pattern
+function initPattern() {
+    animator.init(getOptions());
+}
+
+// Presets
+const presets = {
+    simple4: { nPetals: 4, innerLayers: 2, layerSpacing: 1, weaveComplexity: 1, petalCurvature: 0.5, curveSmoothness: 8, recursionDepth: 0, scalingFactor: 0.4, lineWidth: 2, centerSize: 15, style: 'classic' },
+    lotus8: { nPetals: 8, innerLayers: 3, layerSpacing: 1, weaveComplexity: 2, petalCurvature: 0.7, curveSmoothness: 10, recursionDepth: 0, scalingFactor: 0.4, lineWidth: 2, centerSize: 18, style: 'lotus' },
+    elaborate12: { nPetals: 12, innerLayers: 4, layerSpacing: 0.9, weaveComplexity: 3, petalCurvature: 0.8, curveSmoothness: 12, recursionDepth: 0, scalingFactor: 0.4, lineWidth: 1.5, centerSize: 16, style: 'classic' },
+    woven16: { nPetals: 16, innerLayers: 3, layerSpacing: 1, weaveComplexity: 5, petalCurvature: 0.6, curveSmoothness: 10, recursionDepth: 0, scalingFactor: 0.4, lineWidth: 1.5, centerSize: 14, style: 'weave' },
+    fractal8: { nPetals: 8, innerLayers: 2, layerSpacing: 1.2, weaveComplexity: 2, petalCurvature: 0.7, curveSmoothness: 10, recursionDepth: 2, scalingFactor: 0.35, lineWidth: 1.5, centerSize: 20, style: 'fractal' },
+    complex24: { nPetals: 24, innerLayers: 5, layerSpacing: 0.8, weaveComplexity: 4, petalCurvature: 0.5, curveSmoothness: 15, recursionDepth: 1, scalingFactor: 0.3, lineWidth: 1, centerSize: 12, style: 'lotus' }
+};
+
+function applyPreset(name) {
+    const p = presets[name];
+    if (!p) return;
+    
+    controls.nPetals.value = p.nPetals;
+    controls.innerLayers.value = p.innerLayers;
+    controls.layerSpacing.value = p.layerSpacing;
+    controls.weaveComplexity.value = p.weaveComplexity;
+    controls.petalCurvature.value = p.petalCurvature;
+    controls.curveSmoothness.value = p.curveSmoothness;
+    controls.recursionDepth.value = p.recursionDepth;
+    controls.scalingFactor.value = p.scalingFactor;
+    controls.lineWidth.value = p.lineWidth;
+    controls.centerSize.value = p.centerSize;
+    controls.style.value = p.style;
+    
+    updateDisplays();
+    initPattern();
+}
+
+// Event listeners for all controls
+Object.keys(controls).forEach(key => {
+    if (key === 'preset') {
+        controls[key].addEventListener('change', (e) => {
+            if (e.target.value) applyPreset(e.target.value);
+        });
+    } else if (key === 'speed') {
+        controls[key].addEventListener('input', (e) => {
+            displays.speed.textContent = parseFloat(e.target.value).toFixed(2) + 'x';
+            animator.setSpeed(parseFloat(e.target.value));
+        });
+    } else if (key === 'style') {
+        controls[key].addEventListener('change', () => {
+            initPattern();
+        });
+    } else {
+        controls[key].addEventListener('input', (e) => {
+            updateDisplays();
+            initPattern();
+        });
+    }
+});
+
+// Button controls
+document.getElementById('playBtn').addEventListener('click', () => {
+    if (animator.isPlaying) {
+        animator.pause();
+    } else {
+        if (animator.currentIndex === 0 || animator.currentIndex >= animator.generator.commands.length) {
+            animator.reset();
+        }
+        animator.play();
+    }
+});
+
+document.getElementById('pauseBtn').addEventListener('click', () => animator.pause());
+document.getElementById('resetBtn').addEventListener('click', () => animator.reset());
+document.getElementById('completeBtn').addEventListener('click', () => animator.complete());
+
+// Initialize
+updateDisplays();
+initPattern();
+</script>
+</body>
+</html>

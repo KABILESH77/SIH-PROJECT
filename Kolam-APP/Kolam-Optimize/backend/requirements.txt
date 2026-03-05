@@ -1,0 +1,10 @@
+flask==3.0.0
+flask-cors==4.0.0
+numpy==1.26.2
+pillow==10.1.0
+opencv-python==4.8.1.78
+scipy==1.11.4
+shapely==2.0.2
+matplotlib==3.8.2
+svgwrite==1.4.3
+scikit-image==0.22.0
